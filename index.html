@@ -1096,7 +1096,8 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .fl-ar .tr { color:var(--ref-color-electric-blue-100); font-weight:600; }
 .fl-ar .mu { color:var(--muted); }
 .fl-ar .top { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.fl-scw { margin-left:auto; display:flex; align-items:center; gap:8px; padding:4px 6px 4px 10px; border:1px dashed var(--ref-color-grey-40, #c4c9cf); border-radius:8px; font-size:var(--sys-text-style-caption-size); color:var(--muted); }
+.fl-scw label { display:flex; align-items:center; gap:6px; }
+.fl-scw { width:fit-content; flex-wrap:wrap; margin:0 0 12px; display:flex; align-items:center; gap:8px; padding:4px 6px 4px 10px; border:1px dashed var(--ref-color-grey-40, #c4c9cf); border-radius:8px; font-size:var(--sys-text-style-caption-size); color:var(--muted); }
 .fl-scw .tg { font-weight:600; text-transform:uppercase; letter-spacing:.05em; font-size:10.5px; }
 .fl-scw select { font:inherit; font-weight:600; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--white); cursor:pointer; }
 .fl-scw small { display:none; }
@@ -1111,6 +1112,31 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .fl-e > span:last-child { max-width:440px; }
 .fl-ei { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--soft); color:var(--muted); font-size:20px; margin-bottom:4px; }
 #flow:not(.is-empty) #fl-empty { display:none; }
+.fl-lb.ag-act { pointer-events:auto; gap:6px; padding-right:4px; }
+.fl-lb.ag-act .ap-button { margin-left:4px; }
+.fl-lb.ag-act .fl-rv { display:inline-flex; align-items:center; gap:6px; }
+.fl-lb.ag-act .fl-ok { color:var(--ref-color-green-100, #1d8a52); margin-left:4px; }
+.fl-lb.sg .vl { color:var(--muted); font-weight:400; }
+.fl-lb.two { flex-direction:column; align-items:flex-start; gap:0; line-height:15px; padding-top:3px; padding-bottom:3px; }
+.fl-lb.two .vl { margin-left:0; font-size:11px; }
+.fl-hk { display:inline-block; width:18px; height:10px; margin:0 4px -1px 2px; border-radius:2px; background:repeating-linear-gradient(45deg, var(--ref-color-grey-60) 0 2px, var(--ref-color-grey-20) 2px 5px); }
+.fl-cta { position:absolute; transform:translateY(-50%); width:288px; height:54px; box-sizing:border-box; display:flex; align-items:center; gap:8px; padding:8px 8px 8px 12px; background:var(--white); border:1px solid var(--line); border-radius:8px; pointer-events:auto; transition:border-color .2s, box-shadow .2s; }
+.fl-cta .tx { display:flex; flex-direction:column; flex:1; min-width:0; line-height:18px; }
+.fl-cta .tx b, .fl-cta .tx span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fl-cta .ap-button { flex:none; white-space:nowrap; }
+.fl-cta .tx b { font-size:13px; font-weight:600; color:var(--fg); display:flex; align-items:center; gap:4px; }
+.fl-cta .tx span { font-size:var(--sys-text-style-caption-size); color:var(--muted); }
+.fl-cta.next { border-color:var(--ref-color-electric-blue-100); box-shadow:0 0 0 1px var(--ref-color-electric-blue-100); }
+.fl-cta.next .tx span { color:var(--ref-color-electric-blue-100); font-weight:600; }
+.fl-cta.done .tx b i { color:var(--ref-color-green-100, #1d8a52); }
+.fl-cl { fill:none; stroke:var(--ref-color-grey-40, #c4c9cf); stroke-width:1.5; stroke-dasharray:4 4; }
+.fl-cl.nx { stroke:var(--ref-color-electric-blue-100); }
+#fl-svg.has-focus .fl-cl { opacity:.3; }
+.fl-p:empty { display:none; }
+.fl-prog { margin-left:6px; font-weight:600; white-space:nowrap; }
+.fl-spin { display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-2px; border:2px solid var(--ref-color-electric-blue-100); border-right-color:transparent; border-radius:50%; animation:flSpin .9s linear infinite; }
+@keyframes flSpin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .fl-spin { animation:none; } }
 .fl-p .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; }
 /* DS tooltip, custom template variant (white): values from ui-theme _tooltip.scss, repeated in case the CDN build predates it */
 .ap-tooltip.ap-tooltip-custom-template.fl-tip { position:fixed; white-space:nowrap; z-index:50; pointer-events:none; opacity:0; transition:opacity .12s; max-width:350px; width:fit-content;
@@ -1138,10 +1164,11 @@ ap-counter.grey { color:var(--comp-counter-grey-color); }
 ap-counter.grey.bg { background-color:var(--comp-counter-grey-with-background-background-color); }
 ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-radius); font-size:var(--comp-counter-text-style-size); font-weight:var(--comp-counter-text-style-font-weight); font-family:var(--comp-counter-text-style-font-family); line-height:var(--comp-counter-text-style-line-height); min-width:var(--comp-counter-notif-min-width); height:var(--comp-counter-notif-min-width); color:var(--comp-counter-notif-color); background-color:var(--comp-counter-notif-background-color); }
 .ni ap-counter { margin-left:auto; flex:none; }
+ap-counter[hidden] { display:none; }
 </style>
 </head>
 <body>
-<div class="protobar"><b>Agentic Inbox · Item flow</b><span>Overview = where items go, from channel to outcome · try other situations with Proto state · fake data</span><span class="sp"></span><button onclick="location.reload()">Reset</button></div>
+<div class="protobar"><b>Agentic Inbox · Item flow</b><span>Overview = where items go, from channel to outcome · combine situations with the Proto controls · fake data</span><span class="sp"></span><button onclick="location.reload()">Reset</button></div>
 <div class="shell">
   <nav class="nav" id="nav"></nav>
   <nav class="snav2" id="snav" aria-label="Agentic Inbox"></nav>
@@ -1487,13 +1514,15 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
     const cnt = (k) => items.filter((x) => x.status === "pending" && agOf(x) === k).length;
     const e = escOpen().length;
     // DS counter (ap-counter): grey with background, blue on the active entry, orange for escalations
+    // modes follow the Proto state (First step: every agent in Suggest)
+    const navMode = (k) => { try { return flMode(k); } catch { return S.mode[k]; } };
     const ctr = (n, on, color = "grey") => `<ap-counter class="${on ? "blue" : color} normal bg" role="marquee">${n}</ap-counter>`;
     return `<div class="sn-h"><span>Agentic Inbox</span><span class="beta">BETA</span><span class="sp"></span><button class="ap-icon-button ghost grey small" aria-label="Collapse menu" data-tip="Collapse menu"><i class="ap-icon-chevron-left"></i></button></div>
       <div class="sn-b">
         <button class="ni ${S.page === "overview" ? "on" : ""}" data-nav="overview"><i class="ap-icon-sparkles"></i><span class="l">Overview</span>${ctr(allPending().length, S.page === "overview")}</button>
         <div class="sn-l">Agents</div>
         <button class="ni ${S.page === "esc" ? "on" : ""}" data-nav="esc"><i class="ap-icon-flag"></i><span class="l">Escalations</span>${e ? ctr(e, false, "orange") : ""}</button>
-        ${Object.entries(AG).map(([k, a]) => `<button class="ni ${S.page === "agent" && S.agSel === k ? "on" : ""}" data-nav="agent:${k}"><i class="ap-icon-${AGI[k]}" style="color:${a.c}"></i><span class="l">${a.name}</span>${S.mode[k] === "off" ? `<span class="n t">Off</span>` : S.mode[k] === "auto" ? `<span class="n t">Auto</span>` : ctr(cnt(k), S.page === "agent" && S.agSel === k)}</button>`).join("")}
+        ${Object.entries(AG).map(([k, a]) => `<button class="ni ${S.page === "agent" && S.agSel === k ? "on" : ""}" data-nav="agent:${k}"><i class="ap-icon-${AGI[k]}" style="color:${a.c}"></i><span class="l">${a.name}</span>${navMode(k) === "off" ? `<span class="n t">Off</span>` : navMode(k) === "auto" ? `<span class="n t">Auto</span>` : ctr(cnt(k), S.page === "agent" && S.agSel === k)}</button>`).join("")}
       </div>
       <div class="sn-f"><button class="fb"><i class="ap-icon-single-chat-bubble"></i>Give feedback</button><span class="sp"></span><button class="ap-icon-button ghost grey small" aria-label="Report a bug" data-tip="Report a bug"><i class="ap-icon-bug"></i></button></div>`;
   }
@@ -2030,29 +2059,56 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
 
 
   // ---------- V25 · item flow (Sankey): channel → handled by → agent → outcome, this week
-  const FL = { net: "All", type: "All", sel: null, hover: null, sc: new URLSearchParams(location.search).get("flow") || "week" };
+  const FL = { net: "All", type: "All", sel: null, hover: null };
+  // Proto controls, combinable: stage × profiles connected × volume (URL: ?stage=&profiles=&volume=, old ?flow= still works)
+  FL.p = (() => {
+    const q = new URLSearchParams(location.search), old = q.get("flow"), p = { stage: "week", profiles: "all", volume: "normal" };
+    if (old === "one") p.profiles = "one"; else if (old === "high") p.volume = "high"; else if (old === "onboarding") p.stage = "first"; else if (old) p.stage = old;
+    for (const k of ["stage", "profiles", "volume"]) if (q.get(k)) p[k] = q.get(k);
+    return p;
+  })();
   // Proto states for the diagram. ch: channel id → [share of items, escalated]; as: what each agent did; todo: fixed To review (else the live queue); mode: shown modes (else the live ones)
   const FL_SC = {
     week: { label: "Typical week", d: "Live queue, Engagement in Auto, the rest in Suggest" },
     noauto: { label: "No automation", d: "Every agent in Suggest", note: ["info", "Every agent is in Suggest. Nothing goes out until you approve it, so most items wait in To review."],
       mode: { lead: "suggest", support: "suggest", partnerships: "suggest", engagement: "suggest", moderation: "suggest" },
       as: { lead: { tr: 40, rd: 60, rc: 20, mv: 30 }, support: { tr: 120, rc: 150, rd: 140, mv: 20 }, partnerships: { tr: 25, rd: 25, mv: 20 }, engagement: { tr: 310, lk: 420, rc: 120, na: 90 }, moderation: { tr: 140, hd: 150, dl: 40, na: 40 } } },
-    high: { label: "High volume", d: "Launch week, about 10x the usual", note: ["info", "Launch week: about 10 times the usual volume. Engagement in Auto absorbs most of it."],
-      ch: { ig_c: [.34, 90], ig_d: [.12, 120], fb_c: [.15, 50], fb_d: [.08, 80], tt_c: [.2, 30], tt_d: [.02, 0], li_c: [.06, 20], li_d: [.03, 30] },
-      as: { lead: { tr: 180, rc: 400, rd: 1100, mv: 600 }, support: { tr: 420, rc: 2100, rd: 2400, mv: 400 }, partnerships: { tr: 60, rd: 450, mv: 350, na: 100 }, engagement: { lk: 8200, rc: 3100, na: 2600 }, moderation: { tr: 900, hd: 2400, dl: 650, na: 900 } } },
-    spike: { label: "Escalation spike", d: "A bad review goes viral on Instagram", note: ["warn", "A bad review went viral on Instagram: 1 item in 10 goes to a person this week."],
-      ch: { ig_c: [.38, 150], ig_d: [.12, 70], fb_c: [.15, 30], fb_d: [.08, 20], tt_c: [.16, 10], tt_d: [.02, 2], li_c: [.06, 5], li_d: [.03, 8] } },
-    onboarding: { label: "Just onboarded", d: "2 hours after setup, Instagram and Facebook only", note: ["info", "Your agents started 2 hours ago. They only read new items, so the diagram fills up over the first days."],
+    spike: { label: "Escalation spike", d: "A bad review goes viral on Instagram", note: ["warn", "A bad review went viral on Instagram: many more items go to a person this week."], escHot: 14 },
+    first: { label: "First step", d: "Right after onboarding: the inbox syncs, agents already sort items", stopAt: true, grow: true,
       mode: { lead: "suggest", support: "suggest", partnerships: "suggest", engagement: "suggest", moderation: "suggest" },
-      ch: { ig_c: [.5, 1], ig_d: [.2, 1], fb_c: [.2, 0], fb_d: [.1, 0] },
-      as: { lead: { tr: 3 }, support: { tr: 6, rd: 1 }, partnerships: { tr: 1 }, engagement: { tr: 12, lk: 4 }, moderation: { tr: 5, hd: 2 } } },
-    empty: { label: "Nothing yet", d: "Profiles connected, no new item since", ch: { ig_c: [.5, 0], ig_d: [.2, 0], fb_c: [.2, 0], fb_d: [.1, 0] },
-      mode: { lead: "suggest", support: "suggest", partnerships: "suggest", engagement: "suggest", moderation: "suggest" },
-      as: { lead: {}, support: {}, partnerships: {}, engagement: {}, moderation: {} } },
+      escF: .12,
+      as: { lead: { rc: 2, rd: 4, mv: 3 }, support: { rc: 9, rd: 11, mv: 3 }, partnerships: { rd: 3, na: 1 }, engagement: { lk: 36, rc: 14, na: 8 }, moderation: { hd: 18, dl: 5, na: 8 } } },
   };
-  if (!FL_SC[FL.sc]) FL.sc = "week";
-  const flSc = () => FL_SC[FL.sc];
-  const flChs = () => { const sc = flSc(); return sc.ch ? FL_CH.filter((c) => sc.ch[c.id]).map((c) => ({ ...c, share: sc.ch[c.id][0], esc: sc.ch[c.id][1] })) : FL_CH; };
+  const FL_PROF = { one: { label: "1 · Instagram", nets: ["Instagram"] }, two: { label: "2 · Instagram, Facebook", nets: ["Instagram", "Facebook"] }, all: { label: "4 · all networks", nets: ["Instagram", "Facebook", "TikTok", "LinkedIn"] } };
+  const FL_VOL = { low: { label: "Low", f: .15 }, normal: { label: "Normal", f: 1 }, hot: { label: "High on Instagram only", f: 1, hot: 8 }, high: { label: "High on every profile", f: 10 } };
+  if (FL.p.stage === "empty") FL.p.stage = "first"; // the inbox syncs during onboarding, so there is no empty state any more
+  if (!FL_SC[FL.p.stage]) FL.p.stage = "week"; if (!FL_PROF[FL.p.profiles]) FL.p.profiles = "all"; if (!FL_VOL[FL.p.volume]) FL.p.volume = "normal";
+  // First step: the sync total is unknown, so numbers grow while it runs; agents reviewed are remembered for the session
+  const FL_SYNC_MAX = 8; FL.syncStep = sessionStorage.getItem("fl-synced") ? FL_SYNC_MAX : 0; // the sync runs once per session
+  FL.done = new Set(JSON.parse(sessionStorage.getItem("fl-done") || "[]")); // agents with a first pass done (onboarding milestone)
+  // review is per item: rev = items reviewed per agent × outcome; extra = new items that came in after the sync
+  FL.rev = JSON.parse(sessionStorage.getItem("fl-rev") || "{}"); FL.extra = JSON.parse(sessionStorage.getItem("fl-extra") || "{}");
+  const flSave = () => { sessionStorage.setItem("fl-done", JSON.stringify([...FL.done])); sessionStorage.setItem("fl-rev", JSON.stringify(FL.rev)); sessionStorage.setItem("fl-extra", JSON.stringify(FL.extra)); };
+  const FL_ORDER = ["lead", "support", "moderation", "partnerships", "engagement"]; // leads first: the most value per review
+  const flNext = () => FL_ORDER.find((k) => !FL.done.has(k));
+  const flKey = () => FL.p.stage + "|" + FL.p.profiles + "|" + FL.p.volume;
+  let flScMemo = null;
+  // the diagram state = the stage, with channels and totals from the profiles connected and the volume
+  function flSc() {
+    if (flScMemo && flScMemo.k === flKey()) return flScMemo.v;
+    const st = FL_SC[FL.p.stage], nets = FL_PROF[FL.p.profiles].nets, vol = FL_VOL[FL.p.volume], hotNet = nets[0];
+    const chs = FL_CH.filter((c) => nets.includes(c.network)).map((c) => ({ c, w: c.share * (vol.hot && c.network === hotNet ? vol.hot : 1) }));
+    const sw = chs.reduce((t, x) => t + x.w, 0);
+    const ch = Object.fromEntries(chs.map(({ c, w }) => [c.id, [w / sw, Math.round(c.esc * (w / c.share) * vol.f * (st.escF ?? 1) * (st.escHot && c.network === hotNet ? st.escHot : 1))]]));
+    const notes = [st.note?.[1]].filter(Boolean);
+    if (FL.p.profiles === "one") notes.push(`Only Instagram is connected, so your agents only see Instagram. <button class="ap-link standalone" data-flconnect="1">Connect Facebook, TikTok or LinkedIn</button>`);
+    if (FL.p.volume === "high") notes.push("About 10 times the usual volume.");
+    if (FL.p.volume === "hot" && nets.length > 1) notes.push("Instagram brings most of the volume.");
+    if (FL.p.volume === "low" && FL.p.stage !== "empty") notes.push(st.stopAt ? "Few items so far." : "A quiet week: few new items.");
+    const v = { ...st, ch, vf: sw * vol.f, note: notes.length ? [st.note?.[0] || "info", notes.join(" ")] : null };
+    flScMemo = { k: flKey(), v }; return v;
+  }
+  const flChs = () => { const sc = flSc(); return FL_CH.filter((c) => sc.ch[c.id]).map((c) => ({ ...c, share: sc.ch[c.id][0], esc: sc.ch[c.id][1] })); };
   const flMode = (k) => flSc().mode?.[k] || S.mode[k];
   const FL_CH = [
     // id, label, network, type, share of items, escalated this week
@@ -2081,9 +2137,12 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
   function flPaths() {
     const sc = flSc(), CH = flChs();
     const todo = sc.as ? {} : Object.fromEntries(Object.keys(AG).map((k) => [k, S.mode[k] === "suggest" ? items.filter((x) => x.status === "pending" && agOf(x) === k).length : 0]));
-    const key = FL.sc + JSON.stringify(todo);
+    const key = flKey() + JSON.stringify(todo) + (sc.stopAt ? JSON.stringify(FL.extra) : "") + (sc.grow ? FL.syncStep : "");
     if (flCache && flCache.key === key) return flCache.paths;
-    const AS = Object.fromEntries(Object.keys(AG).map((k) => [k, { ...(sc.as || FL_AS)[k], ...(todo[k] ? { tr: todo[k] } : {}) }]));
+    const gf = sc.grow ? (FL.syncStep + 2) / (FL_SYNC_MAX + 2) : 1, grow = (o) => gf === 1 ? o : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.max(1, Math.round(v * gf))]));
+    const vs = (o) => sc.vf === 1 ? o : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v ? Math.max(1, Math.round(v * sc.vf)) : 0]));
+    const AS = Object.fromEntries(Object.keys(AG).map((k) => [k, vs({ ...grow((sc.as || FL_AS)[k]), ...(todo[k] ? { tr: todo[k] } : {}) })]));
+    if (sc.stopAt) for (const k in FL.extra) for (const st in FL.extra[k]) if (AS[k]) AS[k][st] = (AS[k][st] || 0) + FL.extra[k][st];
     const cells = []; for (const a in AS) for (const st of FL_ST) if (AS[a][st.id]) cells.push([a, st.id]);
     const colT = cells.map(([a, s]) => AS[a][s]), tot = colT.reduce((x, y) => x + y, 0);
     // channel totals from shares (largest remainder so they add up)
@@ -2106,13 +2165,20 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
       ints[i].forEach((v, j) => { if (v > 0) paths.push({ c: c.id, h: "agents", a: cells[j][0], s: cells[j][1], v }); });
       if (c.esc) paths.push({ c: c.id, h: "you", a: null, s: null, v: c.esc });
     });
-    flCache = { key, paths };
+    flCache = { key, paths, AS };
     return paths;
   }
   const flHas = (p, nid) => { const [k, id] = nid.split(":"); return p[k] === id; };
   const FL_H_PX = 480, FL_NW = 12;
   const FL_NETC = { Instagram: "#E1306C", Facebook: "#1877F2", TikTok: "#14B8C4", LinkedIn: "#0A66C2" };
   const FL_XS = [0, .28, .54, 1]; // column positions: more room between agents and outcomes for both labels
+  const flXs = () => flSc().stopAt ? [0, .23, .45, .77] : FL_XS; // First step: room for the Review button on agent labels
+  // First step: an agent in Suggest has already picked an outcome for each item; it stays "suggested" (striped) until reviewed
+  const flAS = () => (flCache && flCache.AS) || {};
+  const flSgF = (k, st) => { if (!k || !st || !flSc().stopAt || flMode(k) === "auto") return 0; const t = flAS()[k]?.[st] || 0; return t ? Math.max(0, t - (FL.rev[k]?.[st] || 0)) / t : 0; };
+  const flPend = (k) => { if (!flSc().stopAt || flMode(k) === "auto") return 0; const a = flAS()[k] || {}; return Object.keys(a).reduce((t, st) => t + Math.max(0, a[st] - (FL.rev[k]?.[st] || 0)), 0); };
+  const flSgN = (links) => Math.round(links.reduce((t, l) => t + l.v * flSgF(l.s.it.id, l.t.it.id), 0));
+  const flHatch = () => Object.keys(AG).map((k) => `<pattern id="flh-${k}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:${AG[k].c}" opacity=".14"/><rect width="2.5" height="7" style="fill:${AG[k].c}" opacity=".5"/></pattern>`).join("");
   const FL_SOFT = "var(--ref-color-grey-20, #dde1e6)";
   function flLayout(paths, W) {
     const nodes = new Map(), links = new Map();
@@ -2125,11 +2191,14 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
       if (nx && p[nx.k]) { const t = nx.k + ":" + p[nx.k], lid = id + ">" + t; if (!links.has(lid)) links.set(lid, { id: lid, src: id, tgt: t, v: 0 }); links.get(lid).v += p.v; }
     });
     const byCol = FL_COLS.map((c) => flItems(c.k).map((x) => nodes.get(c.k + ":" + x.id)).filter(Boolean));
-    const pad = 14, k = Math.min(...byCol.filter((c) => c.length).map((c) => (FL_H_PX - pad * (c.length - 1)) / c.reduce((s, n) => s + n.v, 0)));
+    // every node keeps a slot tall enough for its label, so tiny channels next to a huge one stay readable
+    const pad = 14, MS = flSc().stopAt ? 22 : 12, slot = (n, k) => Math.max(MS, n.v * k), used = (c, k) => c.reduce((s, n) => s + slot(n, k), 0) + pad * (c.length - 1);
+    let k = Math.min(...byCol.filter((c) => c.length).map((c) => (FL_H_PX - pad * (c.length - 1)) / c.reduce((s, n) => s + n.v, 0)));
+    for (let it = 0; it < 60 && byCol.some((c) => c.length && used(c, k) > FL_H_PX + .5); it++) k *= .96;
     byCol.forEach((col, ci) => {
-      const x = FL_XS[ci] * (W - FL_NW), used = col.reduce((s, n) => s + Math.max(3, n.v * k), 0) + pad * (col.length - 1);
-      let y = ci === 0 ? 0 : (FL_H_PX - used) / 2;
-      col.forEach((n) => { n.x = x; n.y = y; n.h = Math.max(3, n.v * k); y += n.h + pad; });
+      const x = flXs()[ci] * (W - FL_NW);
+      let y = ci === 0 ? 0 : (FL_H_PX - used(col, k)) / 2;
+      col.forEach((n) => { n.x = x; n.h = Math.max(3, n.v * k); n.y = y + (slot(n, k) - n.h) / 2; y += slot(n, k) + pad; });
     });
     let i = 0;
     for (const l of links.values()) { l.n = i++; l.s = nodes.get(l.src); l.t = nodes.get(l.tgt); l.w = l.v * k; l.s.out.push(l); l.t.in.push(l); }
@@ -2142,8 +2211,18 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
   const flBand = (l, w) => { const x0 = l.s.x + FL_NW, x1 = l.t.x, xm = (x0 + x1) / 2, a = l.y0, b = l.y1; return `M${x0},${a} C${xm},${a} ${xm},${b} ${x1},${b} L${x1},${b + w} C${xm},${b + w} ${xm},${a + w} ${x0},${a + w} Z`; };
   const flNodeC = (n) => n.k === "c" ? "var(--ref-color-grey-80)" : n.k === "a" ? n.it.c : n.k === "h" ? (n.it.id === "you" ? "var(--ref-color-red-100)" : "var(--ref-color-grey-100)") : n.it.id === "tr" ? "var(--ref-color-electric-blue-100)" : "var(--ref-color-grey-60, #8b929b)";
   // link ends: brand / agent / alert colors stay, the hub and plain outcomes fade to a soft grey
-  const flLinkC = (l) => l.t.k === "a" ? l.t.it.c : l.s.k === "a" ? l.s.it.c : l.t.k === "h" && l.t.it.id === "you" ? "var(--ref-color-red-100)" : FL_SOFT;
+  const flLinkC = (l) => l.t.k === "a" ? l.t.it.c : l.s.k === "a" ? (flSgF(l.s.it.id, l.t.it.id) > 0 ? `url(#flh-${l.s.it.id})` : l.s.it.c) : l.t.k === "h" && l.t.it.id === "you" ? "var(--ref-color-red-100)" : FL_SOFT;
   let FLL = null, flPrevPage = null;
+  // node tooltip; in First step nothing is done yet: agents only sorted items and suggest an outcome
+  function flNodeTip(nd, ct) {
+    const st = flSc().stopAt, h = `<b>${nd.it.label}</b><br>`;
+    if (st && nd.k === "s") {
+      const sg = flSgN(nd.in), dn = nd.v - sg;
+      return h + [dn ? `${flFmt(dn)} done` : "", sg ? `${flFmt(sg)} suggested` : ""].filter(Boolean).join(" · ") + ` <span class="m">· ${flPct(nd.v, ct)} of all suggestions</span>`;
+    }
+    if (st && nd.k === "a") return h + `${flFmt(nd.v)} items sorted here <span class="m">· ${flPct(nd.v, ct)} of items sorted to agents</span>`;
+    return h + `${flFmt(nd.v)} items <span class="m">· ${flPct(nd.v, ct)} of ${nd.ci < 2 ? "all items" : "items handled by agents"}</span>`;
+  }
   function flAll() { return flPaths().filter((p) => { const c = FL_CH.find((x) => x.id === p.c); return (FL.net === "All" || c.network === FL.net) && (FL.type === "All" || c.type === FL.type); }); }
   function flLabel(n) {
     const last = n.ci === FL_COLS.length - 1, x = last ? n.x - 8 : n.x + FL_NW + 8;
@@ -2151,6 +2230,16 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
     if (n.k === "c") ico = `<i class="ap-icon-${FL_NI[n.it.network]}" style="color:${FL_NETC[n.it.network]}" aria-hidden="true"></i>`;
     if (n.k === "h") { cls = "big hub"; ico = n.it.id === "you" ? `<i class="ap-icon-flag" style="color:var(--ref-color-red-100)" aria-hidden="true"></i>` : `<i class="ap-icon-sparkles" style="color:var(--ref-color-electric-blue-100)" aria-hidden="true"></i>`; }
     if (n.k === "a") { cls = "big"; ico = agG(n.it.id); }
+    if (flSc().stopAt && n.k === "s") {
+      const sg = flSgN(n.in), dn = n.v - sg;
+      const vl = (dn ? flFmt(dn) + (sg ? " done · " : "") : "") + (sg ? flFmt(sg) + " suggested" : "");
+      return `<div class="fl-lb two ${sg ? "sg" : ""}" data-vl="${vl}" data-fl-lb="${n.id}" style="left:${n.x + FL_NW + 8}px;top:${n.y + n.h / 2}px;--ci:${n.ci}"><span class="nm">${n.it.label}</span><span class="vl">${vl}</span></div>`;
+    }
+    if (flSc().stopAt && n.k === "a") {
+      const k = n.it.id, pend = flPend(k), done = !pend;
+      return `<div class="fl-lb big ag-act" data-fl-lb="${n.id}" style="left:${x}px;top:${n.y + n.h / 2}px;--ci:${n.ci}">${ico}<span class="nm">${n.it.label}</span><span class="vl">${flFmt(n.v)}</span>
+        ${done ? `<i class="ap-icon-rounded-check fl-ok" aria-label="Reviewed" data-tip="Reviewed"></i>` : `<button class="ap-button stroked grey small fl-rv" data-nav="agent:${k}" data-flrev="${k}" aria-label="Review ${pend} items">Review<ap-counter class="grey normal bg" role="marquee">${flFmt(pend)}</ap-counter></button>`}</div>`;
+    }
     if (n.k === "s" && n.it.id === "tr") ico = `<i class="ap-icon-feature-inbox" style="color:var(--ref-color-electric-blue-100)" aria-hidden="true"></i>`;
     return `<div class="fl-lb ${last ? "r" : ""} ${cls}" data-fl-lb="${n.id}" style="left:${x}px;top:${n.y + n.h / 2}px;--ci:${n.ci}">${ico}<span class="nm">${n.it.label}</span><span class="vl">${flFmt(n.v)}</span></div>`;
   }
@@ -2160,7 +2249,9 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
     let intro = false;
     if (!box.dataset.ready) {
       box.innerHTML = `<div class="flw-h"><h2>Where items go</h2><span>This week · from channel to outcome</span>
-          <label class="fl-scw" title="Prototype only: try the diagram in other situations"><span class="tg">Proto state</span><select id="fl-sc" aria-label="Diagram state"></select><small id="fl-scd"></small></label></div>
+          </div>
+        <div class="fl-scw" role="group" aria-label="Prototype controls" title="Prototype only: combine situations"><span class="tg">Proto</span>
+          <label>Stage <select data-flp="stage"></select></label><label>Profiles <select data-flp="profiles"></select></label><label>Volume <select data-flp="volume"></select></label></div>
         <div id="fl-note"></div>
         <div class="flw-f"><div class="chips" role="group" aria-label="Network" id="fl-net"></div><div class="chips" role="group" aria-label="Type" id="fl-type"></div></div>
         <div class="fl-k" id="fl-k"></div>
@@ -2178,10 +2269,12 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
     const chip = (grp, v, on, ico) => `<button class="chip" data-fl${grp}="${v}" aria-pressed="${on}">${ico ? `<i class="ap-icon-${ico}" aria-hidden="true"></i>` : ""}${v}</button>`;
     const nets = [...new Set(flChs().map((c) => c.network))];
     if (FL.net !== "All" && !nets.includes(FL.net)) FL.net = "All";
-    document.getElementById("fl-net").innerHTML = `<span>Network</span>` + ["All", ...nets].map((v) => chip("net", v, FL.net === v, FL_NI[v])).join("");
-    document.getElementById("fl-sc").innerHTML = Object.entries(FL_SC).map(([k, v]) => `<option value="${k}" ${FL.sc === k ? "selected" : ""}>${v.label}</option>`).join("");
-    document.getElementById("fl-scd").textContent = flSc().d; document.getElementById("fl-sc").title = flSc().d;
-    const nt = flSc().note;
+    document.getElementById("fl-net").innerHTML = nets.length < 2 ? "" : `<span>Network</span>` + ["All", ...nets].map((v) => chip("net", v, FL.net === v, FL_NI[v])).join("");
+    [["stage", FL_SC], ["profiles", FL_PROF], ["volume", FL_VOL]].forEach(([k, T]) => { const el = document.querySelector(`[data-flp="${k}"]`); el.innerHTML = Object.entries(T).map(([id, v]) => `<option value="${id}" ${FL.p[k] === id ? "selected" : ""}>${v.label}</option>`).join(""); if (T[FL.p[k]].d) el.title = T[FL.p[k]].d; });
+    const syncing = flSc().grow && FL.syncStep < FL_SYNC_MAX, nDone = FL_ORDER.filter((k) => FL.done.has(k)).length;
+    const nt = flSc().stopAt
+      ? ["info", `${syncing ? `<span class="fl-spin" aria-hidden="true"></span><b>Syncing your inbox.</b> ` : `<b>Your inbox is synced.</b> `}Your agents already sort what comes in and suggest what to do. <span class="fl-hk" aria-hidden="true"></span>Striped flows wait for your review. <span class="fl-prog">${nDone} of 5 agents reviewed</span>${flSc().note ? `<br>${flSc().note[1]}` : ""}`]
+      : flSc().note;
     document.getElementById("fl-note").innerHTML = nt ? `<div class="fl-note ${nt[0]}"><i class="ap-icon-${nt[0] === "warn" ? "warning" : "info"}" aria-hidden="true"></i><span>${nt[1]}</span></div>` : "";
     document.getElementById("fl-type").innerHTML = `<span>Type</span>` + ["All", "Comments", "DMs"].map((v) => chip("type", v, FL.type === v)).join("");
     const svg = document.getElementById("fl-svg"), W = svg.clientWidth || 900, paths = flAll();
@@ -2199,13 +2292,20 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
     svg.setAttribute("viewBox", `0 0 ${W} ${FL_H_PX}`); svg.setAttribute("height", FL_H_PX);
     // key figures for the current filter
     const tot = paths.reduce((s, p) => s + p.v, 0), ag = paths.filter((p) => p.h === "agents").reduce((s, p) => s + p.v, 0), tr = paths.filter((p) => p.s === "tr").reduce((s, p) => s + p.v, 0);
-    document.getElementById("fl-k").innerHTML = `<div><span>Items this week</span><b>${flFmt(tot)}</b></div>
-      <div><span><i style="background:var(--ref-color-grey-100)"></i>Handled by your agents</span><b>${flPct(ag, tot)}<small>${flFmt(ag)}</small></b></div>
-      <div><span><i style="background:var(--ref-color-electric-blue-100)"></i>Waiting for your review</span><b>${flFmt(tr)}</b></div>
+    const st = flSc().stopAt, trN = st ? Math.round(flAll().reduce((t, p) => t + p.v * flSgF(p.a, p.s), 0)) : tr;
+    document.getElementById("fl-k").innerHTML = `<div><span>${st ? "Items synced so far" : "Items this week"}</span><b>${flFmt(tot)}${st && syncing ? `<small>and counting</small>` : ""}</b></div>
+      <div><span><i style="background:var(--ref-color-grey-100)"></i>${st ? "Sorted to an agent" : "Handled by your agents"}</span><b>${flPct(ag, tot)}<small>${flFmt(ag)}</small></b></div>
+      <div><span><i style="background:var(--ref-color-electric-blue-100)"></i>${st ? "Suggestions to review" : "Waiting for your review"}</span><b>${flFmt(trN)}</b></div>
       <div><span><i style="background:var(--ref-color-red-100)"></i>Escalated to you</span><b>${flFmt(tot - ag)}</b></div>`;
-    document.getElementById("fl-ch").innerHTML = FL_COLS.map((c, ci) => ci === FL_COLS.length - 1 ? `<span style="right:0">${c.t}</span>` : `<span style="left:${FL_XS[ci] * (W - FL_NW)}px">${c.t}</span>`).join("");
+    document.getElementById("fl-ch").innerHTML = FL_COLS.map((c, ci) => ci === FL_COLS.length - 1 ? (st ? `<span style="left:${flXs()[ci] * (W - FL_NW)}px">Suggested outcome</span>` : `<span style="right:0">${c.t}</span>`) : `<span style="left:${flXs()[ci] * (W - FL_NW)}px">${c.t}</span>`).join("");
     const L = [...FLL.links.values()];
-    document.getElementById("fl-base").innerHTML = L.map((l) => `<path class="fl-l" data-fl-link="${l.id}" d="${flBand(l, l.w)}" style="fill:${flLinkC(l)}"/>`).join("");
+    document.getElementById("fl-cls")?.remove();
+    document.getElementById("fl-base").innerHTML = `<defs>${flHatch()}</defs>` + L.map((l) => {
+      const f = st && l.s.k === "a" ? flSgF(l.s.it.id, l.t.it.id) : 0;
+      if (f <= 0 || f >= 1) return `<path class="fl-l" data-fl-link="${l.id}" d="${flBand(l, l.w)}" style="fill:${flLinkC(l)}"/>`;
+      const wd = l.w * (1 - f), sl = { ...l, y0: l.y0 + wd, y1: l.y1 + wd };
+      return `<path class="fl-l" data-fl-link="${l.id}" d="${flBand(l, wd)}" style="fill:${l.s.it.c}"/><path class="fl-l" data-fl-link="${l.id}" d="${flBand(sl, l.w - wd)}" style="fill:url(#flh-${l.s.it.id})"/>`;
+    }).join("");
     document.getElementById("fl-nodes").innerHTML = [...FLL.nodes.values()].map((n) => {
       const last = n.ci === FL_COLS.length - 1;
       return `<g class="fl-n" data-fl-node="${n.id}" tabindex="0" role="button" aria-label="${n.it.label}, ${flFmt(n.v)} items" style="--ci:${n.ci}">
@@ -2214,6 +2314,13 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
     }).join("");
     const lbs = document.getElementById("fl-lbs");
     lbs.innerHTML = [...FLL.nodes.values()].map(flLabel).join("");
+    if (st) { // First step: nav counters show the same suggestions as the diagram
+      let all = 0;
+      FLL.nodes.forEach((n) => { if (n.k !== "a") return; const pd = flPend(n.it.id); all += pd; const b = document.querySelector(`.snav2 [data-nav="agent:${n.it.id}"]`), c = b?.querySelector("ap-counter"); if (c) { c.textContent = flFmt(pd); c.hidden = !pd; } });
+      const o = document.querySelector('.snav2 [data-nav="overview"] ap-counter'); if (o) o.textContent = flFmt(all);
+      const esc = [...FLL.nodes.values()].find((n) => n.k !== "a" && /scal/i.test(n.it.label || n.it.name || "")), ec = document.querySelector('.snav2 [data-nav="esc"] ap-counter');
+      if (ec && esc) ec.textContent = flFmt(esc.v);
+    }
     if (intro) { svg.classList.add("intro"); lbs.classList.add("intro"); clearTimeout(flFull.t); flFull.t = setTimeout(() => { svg.classList.remove("intro"); lbs.classList.remove("intro"); }, 1600); }
     document.getElementById("fl-tb").innerHTML = `<thead><tr><th>From</th><th>To</th><th class="n">Items</th><th class="n">Share of “from”</th></tr></thead><tbody>${L.map((l) => `<tr><td>${l.s.it.label}</td><td>${l.t.it.label}</td><td class="n">${flFmt(l.v)}</td><td class="n">${flPct(l.v, l.s.v)}</td></tr>`).join("")}</tbody>`;
     flFocus();
@@ -2238,12 +2345,30 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
       const lb = document.querySelector(`[data-fl-lb="${n.id}"]`); if (!lb) continue;
       lb.classList.toggle("dim", dim); lb.classList.toggle("sel", FL.sel === n.id);
       const fv = focus && !dim && !fs.includes(n.id) ? fp.filter((p) => flHas(p, n.id)).reduce((s, p) => s + p.v, 0) : null;
-      lb.querySelector(".vl").innerHTML = fv !== null ? `<b>${flFmt(fv)}</b> / ${flFmt(n.v)}` : flFmt(n.v);
+      lb.querySelector(".vl").innerHTML = fv !== null ? `<b>${flFmt(fv)}</b> / ${flFmt(n.v)}` : (lb.dataset.vl || flFmt(n.v));
     }
     flPanel(paths);
   }
   function flGroup(P, k) { const m = new Map(); P.forEach((p) => { if (p[k]) m.set(p[k], (m.get(p[k]) || 0) + p.v); }); return flItems(k).filter((x) => m.has(x.id)).map((x) => ({ x, v: m.get(x.id) })); }
+  // First step: one call to action per agent, in place of the outcome column, with a dashed link from the agent
+  function flCtas(W) {
+    const CW = 288, x = W - CW, ags = [...FLL.nodes.values()].filter((n) => n.k === "a").sort((a, b) => a.y - b.y), nx = flNext();
+    let prev = -Infinity; const pos = ags.map((n) => { const y = Math.max(n.y + n.h / 2, prev + 62); prev = y; return y; });
+    const shift = Math.max(0, prev + 28 - FL_H_PX); // keep the last card inside the chart
+    let links = "", cards = "";
+    ags.forEach((n, i) => {
+      const k = n.it.id, y = pos[i] - shift, y0 = n.y + n.h / 2, x0 = n.x + FL_NW + 4, done = FL.done.has(k), next = k === nx;
+      links += `<path d="M${x0},${y0} C${(x0 + x) / 2},${y0} ${(x0 + x) / 2},${y} ${x - 6},${y}" class="fl-cl"/>`;
+      cards += `<div class="fl-cta ${done ? "done" : ""}" style="left:${x}px;top:${y}px" data-fl-lb="cta:${k}">
+        <div class="tx">${done ? `<b><i class="ap-icon-rounded-check" aria-hidden="true"></i>Reviewed</b><span>${flFmt(n.v)} suggestion${n.v > 1 ? "s" : ""}</span>` : `<b>${flFmt(n.v)} suggestion${n.v > 1 ? "s" : ""}</b><span>Waiting for you</span>`}</div>
+        <button class="ap-button ${done ? "ghost grey" : "stroked grey"} small" data-nav="agent:${k}" data-flrev="${k}">${done ? "Review again" : "Review"}</button>
+        <button class="ap-icon-button small" data-nav="agent:${k}:config" aria-label="Configure ${AG[k].name}" data-tip="Configure ${AG[k].name}"><i class="ap-icon-cog"></i></button></div>`;
+    });
+    document.getElementById("fl-nodes").insertAdjacentHTML("beforebegin", `<g id="fl-cls">${links}</g>`);
+    return cards;
+  }
   function flPanel(paths) {
+    if (flSc().stopAt && !(FL.sel && FLL.nodes.has(FL.sel))) { document.getElementById("fl-p").innerHTML = ""; return; }
     const el = document.getElementById("fl-p"), all = paths.reduce((s, p) => s + p.v, 0), sel = FL.sel && FLL.nodes.has(FL.sel) ? FL.sel : null;
     const P = sel ? paths.filter((p) => flHas(p, sel)) : paths, tot = P.reduce((s, p) => s + p.v, 0), sk = sel ? sel.split(":")[0] : null, sid = sel ? sel.split(":")[1] : null;
     const rows = (g, base, k) => g.map(({ x, v }) => { const c = k === "c" ? "var(--ref-color-grey-80)" : k === "a" ? x.c : k === "h" ? (x.id === "you" ? "var(--ref-color-red-100)" : "var(--ref-color-grey-100)") : x.id === "tr" ? "var(--ref-color-electric-blue-100)" : "var(--ref-color-grey-60, #8b929b)"; return `<div class="fl-r"><span>${x.label}</span><span class="n">${flFmt(v)} · ${flPct(v, base)}</span><div class="b"><i style="width:${v / base * 100}%;background:${c}"></i></div></div>`; }).join("");
@@ -2286,8 +2411,8 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
     let hv = null;
     if (svg && FLL) {
       const n = e.target.closest("[data-fl-node]"), l = e.target.closest("[data-fl-link]");
-      if (n) { const nd = FLL.nodes.get(n.dataset.flNode), ct = [...FLL.nodes.values()].filter((x) => x.ci === nd.ci).reduce((s, x) => s + x.v, 0); flTipShow(e, `<b>${nd.it.label}</b><br>${flFmt(nd.v)} items <span class="m">· ${flPct(nd.v, ct)} of ${nd.ci < 2 ? "all items" : "items handled by agents"}</span>`); hv = nd.id; }
-      else if (l) { const lk = FLL.links.get(l.dataset.flLink); flTipShow(e, `<b>${lk.s.it.label} → ${lk.t.it.label}</b><br>${flFmt(lk.v)} items <span class="m">· ${flPct(lk.v, lk.s.v)} of ${lk.s.it.label}</span>`); hv = lk.src + "|" + lk.tgt; }
+      if (n) { const nd = FLL.nodes.get(n.dataset.flNode), ct = [...FLL.nodes.values()].filter((x) => x.ci === nd.ci).reduce((s, x) => s + x.v, 0); flTipShow(e, flNodeTip(nd, ct)); hv = nd.id; }
+      else if (l) { const lk = FLL.links.get(l.dataset.flLink); flTipShow(e, `<b>${lk.s.it.label} → ${lk.t.it.label}</b><br>${lk.s.k === "a" && flSgF(lk.s.it.id, lk.t.it.id) > 0 ? [Math.round(lk.v * (1 - flSgF(lk.s.it.id, lk.t.it.id))), flSgN([lk])].map((v, i) => v ? `${flFmt(v)} ${i ? "suggested" : "done"}` : "").filter(Boolean).join(" · ") : `${flFmt(lk.v)} items`} <span class="m">· ${flPct(lk.v, lk.s.v)} of ${lk.s.it.label}</span>`); hv = lk.src + "|" + lk.tgt; }
       else flTip.style.opacity = 0;
     } else flTip.style.opacity = 0;
     if (hv !== FL.hover) { FL.hover = hv; flFocus(); }
@@ -2314,11 +2439,32 @@ ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-
     FL.sel = r.dataset.flrow; FL.hover = null; FL.rowHover = null; flFocus();
     document.getElementById("flow").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  document.addEventListener("click", (e) => {
+    if (e.target.closest && e.target.closest("[data-flconnect]")) toast("Connect profiles opens here");
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-flrev]"); if (!b) return;
+    const k = b.dataset.flrev; FL.done.add(k); FL.rev[k] = { ...(flAS()[k] || {}) }; flSave();
+  }, true);
+  setInterval(() => { // after the sync, new comments and DMs keep coming in: 1 or 2 items every few seconds, to a random agent
+    if (!flSc().stopAt || FL.syncStep < FL_SYNC_MAX || S.page !== "overview" || FL.hover || FL.sel || !document.getElementById("fl-svg")) return;
+    if (Object.values(FL.extra).reduce((t, o) => t + Object.values(o).reduce((a, b) => a + b, 0), 0) >= 40) return;
+    const ks = FL.done.size && Math.random() < .7 ? [...FL.done] : FL_ORDER, k = ks[Math.floor(Math.random() * ks.length)];
+    const a = flAS()[k] || {}, sts = Object.keys(a).filter((x) => a[x]); if (!sts.length) return;
+    let r = Math.random() * sts.reduce((t, x) => t + a[x], 0), st = sts[0]; for (const x of sts) { r -= a[x]; if (r <= 0) { st = x; break; } }
+    FL.extra[k] = FL.extra[k] || {}; FL.extra[k][st] = (FL.extra[k][st] || 0) + 1 + (Math.random() < .3 ? 1 : 0); flSave(); flFull(false);
+  }, 6000);
+  setInterval(() => {
+    if (!flSc().grow || FL.syncStep >= FL_SYNC_MAX || S.page !== "overview" || FL.hover || FL.sel || !document.getElementById("fl-svg")) return;
+    FL.syncStep++; if (FL.syncStep >= FL_SYNC_MAX) sessionStorage.setItem("fl-synced", "1"); flFull(false);
+  }, 2500);
   document.addEventListener("change", (e) => {
-    if (e.target.id !== "fl-sc") return;
-    FL.sc = e.target.value; FL.sel = null; FL.hover = null; flCache = null;
-    const u = new URL(location.href); if (FL.sc === "week") u.searchParams.delete("flow"); else u.searchParams.set("flow", FL.sc); history.replaceState(null, "", u);
-    flFull(true);
+    const k = e.target.dataset && e.target.dataset.flp; if (!k) return;
+    FL.p[k] = e.target.value; FL.sel = null; FL.hover = null; flCache = null; if (k === "stage") FL.syncStep = 0;
+    FL.done.clear(); FL.rev = {}; FL.extra = {}; flSave(); if (k === "stage") sessionStorage.removeItem("fl-synced");
+    const u = new URL(location.href), def = { stage: "week", profiles: "all", volume: "normal" }; u.searchParams.delete("flow");
+    for (const x in def) { if (FL.p[x] === def[x]) u.searchParams.delete(x); else u.searchParams.set(x, FL.p[x]); } history.replaceState(null, "", u);
+    render();
   });
   document.addEventListener("keydown", (e) => {
     const r = e.target.closest && e.target.closest("[data-flrow]");
