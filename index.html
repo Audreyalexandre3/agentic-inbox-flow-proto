@@ -1097,10 +1097,14 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .fl-ar .mu { color:var(--muted); }
 .fl-ar .top { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .fl-scw label { display:flex; align-items:center; gap:6px; }
-.fl-scw { width:fit-content; flex-wrap:wrap; margin:0 0 12px; display:flex; align-items:center; gap:8px; padding:4px 6px 4px 10px; border:1px dashed var(--ref-color-grey-40, #c4c9cf); border-radius:8px; font-size:var(--sys-text-style-caption-size); color:var(--muted); }
+.fl-scw { width:fit-content; flex-wrap:wrap; margin:0; display:flex; align-items:center; gap:8px; padding:4px 6px 4px 10px; border:1px dashed var(--ref-color-grey-40, #c4c9cf); border-radius:8px; font-size:var(--sys-text-style-caption-size); color:var(--muted); }
 .fl-scw .tg { font-weight:600; text-transform:uppercase; letter-spacing:.05em; font-size:10.5px; }
 .fl-scw select { font:inherit; font-weight:600; color:var(--fg); border:1px solid var(--line); border-radius:6px; padding:4px 8px; background:var(--white); cursor:pointer; }
 .fl-scw small { display:none; }
+.protobar .fl-scw { border:0; padding:0; gap:14px; color:var(--ref-color-grey-40); }
+.protobar .fl-scw .tg { color:var(--white); }
+.protobar .fl-scw select { color:var(--white); background:transparent; border-color:var(--ref-color-grey-100, #5c6778); padding:2px 6px; }
+.protobar .fl-scw select option { color:var(--fg); background:var(--white); }
 .flw-h h2, .flw-h > span { white-space:nowrap; }
 .fl-note { display:flex; align-items:flex-start; gap:8px; padding:10px 14px; border-radius:8px; margin:-4px 0 16px; font-size:13px; background:var(--ref-color-electric-blue-05); color:var(--fg); }
 .fl-note i { color:var(--ref-color-electric-blue-100); font-size:16px; line-height:20px; }
@@ -1168,7 +1172,8 @@ ap-counter[hidden] { display:none; }
 </style>
 </head>
 <body>
-<div class="protobar"><b>Agentic Inbox · Item flow</b><span>Overview = where items go, from channel to outcome · combine situations with the Proto controls · fake data</span><span class="sp"></span><button onclick="location.reload()">Reset</button></div>
+<div class="protobar"><b>Agentic Inbox · Item flow</b><div class="fl-scw" role="group" aria-label="Prototype controls" title="Prototype only: combine situations"><span class="tg">Simulate</span>
+          <label>Stage <select data-flp="stage"></select></label><label>Profiles <select data-flp="profiles"></select></label><label>Volume <select data-flp="volume"></select></label></div><span class="sp"></span><span>Fake data</span><button onclick="location.reload()">Reset</button></div>
 <div class="shell">
   <nav class="nav" id="nav"></nav>
   <nav class="snav2" id="snav" aria-label="Agentic Inbox"></nav>
@@ -2108,6 +2113,11 @@ ap-counter[hidden] { display:none; }
     const v = { ...st, ch, vf: sw * vol.f, note: notes.length ? [st.note?.[0] || "info", notes.join(" ")] : null };
     flScMemo = { k: flKey(), v }; return v;
   }
+  // proto controls live in the top bar, so they are filled on every page
+  function flFillCtl() {
+    [["stage", FL_SC], ["profiles", FL_PROF], ["volume", FL_VOL]].forEach(([k, T]) => { const el = document.querySelector(`[data-flp="${k}"]`); el.innerHTML = Object.entries(T).map(([id, v]) => `<option value="${id}" ${FL.p[k] === id ? "selected" : ""}>${v.label}</option>`).join(""); if (T[FL.p[k]].d) el.title = T[FL.p[k]].d; });
+  }
+  flFillCtl();
   const flChs = () => { const sc = flSc(); return FL_CH.filter((c) => sc.ch[c.id]).map((c) => ({ ...c, share: sc.ch[c.id][0], esc: sc.ch[c.id][1] })); };
   const flMode = (k) => flSc().mode?.[k] || S.mode[k];
   const FL_CH = [
@@ -2250,8 +2260,7 @@ ap-counter[hidden] { display:none; }
     if (!box.dataset.ready) {
       box.innerHTML = `<div class="flw-h"><h2>Where items go</h2><span>This week · from channel to outcome</span>
           </div>
-        <div class="fl-scw" role="group" aria-label="Prototype controls" title="Prototype only: combine situations"><span class="tg">Proto</span>
-          <label>Stage <select data-flp="stage"></select></label><label>Profiles <select data-flp="profiles"></select></label><label>Volume <select data-flp="volume"></select></label></div>
+
         <div id="fl-note"></div>
         <div class="flw-f"><div class="chips" role="group" aria-label="Network" id="fl-net"></div><div class="chips" role="group" aria-label="Type" id="fl-type"></div></div>
         <div class="fl-k" id="fl-k"></div>
@@ -2270,7 +2279,7 @@ ap-counter[hidden] { display:none; }
     const nets = [...new Set(flChs().map((c) => c.network))];
     if (FL.net !== "All" && !nets.includes(FL.net)) FL.net = "All";
     document.getElementById("fl-net").innerHTML = nets.length < 2 ? "" : `<span>Network</span>` + ["All", ...nets].map((v) => chip("net", v, FL.net === v, FL_NI[v])).join("");
-    [["stage", FL_SC], ["profiles", FL_PROF], ["volume", FL_VOL]].forEach(([k, T]) => { const el = document.querySelector(`[data-flp="${k}"]`); el.innerHTML = Object.entries(T).map(([id, v]) => `<option value="${id}" ${FL.p[k] === id ? "selected" : ""}>${v.label}</option>`).join(""); if (T[FL.p[k]].d) el.title = T[FL.p[k]].d; });
+    flFillCtl();
     const syncing = flSc().grow && FL.syncStep < FL_SYNC_MAX, nDone = FL_ORDER.filter((k) => FL.done.has(k)).length;
     const nt = flSc().stopAt
       ? ["info", `${syncing ? `<span class="fl-spin" aria-hidden="true"></span><b>Syncing your inbox.</b> ` : `<b>Your inbox is synced.</b> `}Your agents already sort what comes in and suggest what to do. <span class="fl-hk" aria-hidden="true"></span>Striped flows wait for your review. <span class="fl-prog">${nDone} of 5 agents reviewed</span>${flSc().note ? `<br>${flSc().note[1]}` : ""}`]
