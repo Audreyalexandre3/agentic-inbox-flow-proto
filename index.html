@@ -1125,6 +1125,19 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .flw th, .flw td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
 .flw td.n, .flw th.n { text-align:right; font-variant-numeric:tabular-nums; }
 @media (prefers-reduced-motion: reduce) { #fl-svg.intro #fl-base, #fl-svg.intro .fl-n .bar, .fl-lbs.intro .fl-lb, #fl-ov path { animation:none; } }
+
+/* DS counter: rules of ui-components/counter (Angular, not in the CSS-UI bundle), tokens from desktop_variables.css */
+ap-counter { display:flex; align-items:center; justify-content:center; width:fit-content; border-radius:var(--comp-counter-border-radius); padding:0 2px; box-sizing:border-box; }
+ap-counter.normal { font-weight:var(--comp-counter-text-style-font-weight); font-family:var(--comp-counter-text-style-font-family); line-height:var(--comp-counter-text-style-line-height); font-size:var(--comp-counter-text-style-size); height:var(--comp-counter-height); max-height:var(--comp-counter-height); }
+ap-counter.big { font-weight:var(--comp-counter-big-text-style-font-weight); font-family:var(--comp-counter-big-text-style-font-family); line-height:var(--comp-counter-big-text-style-line-height); font-size:var(--comp-counter-big-text-style-size); height:var(--comp-counter-big-height); max-height:var(--comp-counter-big-height); }
+ap-counter.blue { color:var(--comp-counter-blue-color); }
+ap-counter.blue.bg { background-color:var(--comp-counter-blue-with-background-background-color); }
+ap-counter.orange { color:var(--comp-counter-orange-color); }
+ap-counter.orange.bg { color:var(--comp-counter-orange-with-background-color); background-color:var(--comp-counter-orange-with-background-background-color); }
+ap-counter.grey { color:var(--comp-counter-grey-color); }
+ap-counter.grey.bg { background-color:var(--comp-counter-grey-with-background-background-color); }
+ap-counter.notif { padding:0 4px; border-radius:var(--comp-counter-notif-border-radius); font-size:var(--comp-counter-text-style-size); font-weight:var(--comp-counter-text-style-font-weight); font-family:var(--comp-counter-text-style-font-family); line-height:var(--comp-counter-text-style-line-height); min-width:var(--comp-counter-notif-min-width); height:var(--comp-counter-notif-min-width); color:var(--comp-counter-notif-color); background-color:var(--comp-counter-notif-background-color); }
+.ni ap-counter { margin-left:auto; flex:none; }
 </style>
 </head>
 <body>
@@ -1473,12 +1486,14 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
   function snav() {
     const cnt = (k) => items.filter((x) => x.status === "pending" && agOf(x) === k).length;
     const e = escOpen().length;
+    // DS counter (ap-counter): grey with background, blue on the active entry, orange for escalations
+    const ctr = (n, on, color = "grey") => `<ap-counter class="${on ? "blue" : color} normal bg" role="marquee">${n}</ap-counter>`;
     return `<div class="sn-h"><span>Agentic Inbox</span><span class="beta">BETA</span><span class="sp"></span><button class="ap-icon-button ghost grey small" aria-label="Collapse menu" data-tip="Collapse menu"><i class="ap-icon-chevron-left"></i></button></div>
       <div class="sn-b">
-        <button class="ni ${S.page === "overview" ? "on" : ""}" data-nav="overview"><i class="ap-icon-sparkles"></i><span class="l">Overview</span><span class="n">${allPending().length}</span></button>
+        <button class="ni ${S.page === "overview" ? "on" : ""}" data-nav="overview"><i class="ap-icon-sparkles"></i><span class="l">Overview</span>${ctr(allPending().length, S.page === "overview")}</button>
         <div class="sn-l">Agents</div>
-        <button class="ni ${S.page === "esc" ? "on" : ""}" data-nav="esc"><i class="ap-icon-flag"></i><span class="l">Escalations</span>${e ? `<span class="n r">${e}</span>` : ""}</button>
-        ${Object.entries(AG).map(([k, a]) => `<button class="ni ${S.page === "agent" && S.agSel === k ? "on" : ""}" data-nav="agent:${k}"><i class="ap-icon-${AGI[k]}" style="color:${a.c}"></i><span class="l">${a.name}</span>${S.mode[k] === "off" ? `<span class="n t">Off</span>` : S.mode[k] === "auto" ? `<span class="n t">Auto</span>` : `<span class="n">${cnt(k)}</span>`}</button>`).join("")}
+        <button class="ni ${S.page === "esc" ? "on" : ""}" data-nav="esc"><i class="ap-icon-flag"></i><span class="l">Escalations</span>${e ? ctr(e, false, "orange") : ""}</button>
+        ${Object.entries(AG).map(([k, a]) => `<button class="ni ${S.page === "agent" && S.agSel === k ? "on" : ""}" data-nav="agent:${k}"><i class="ap-icon-${AGI[k]}" style="color:${a.c}"></i><span class="l">${a.name}</span>${S.mode[k] === "off" ? `<span class="n t">Off</span>` : S.mode[k] === "auto" ? `<span class="n t">Auto</span>` : ctr(cnt(k), S.page === "agent" && S.agSel === k)}</button>`).join("")}
       </div>
       <div class="sn-f"><button class="fb"><i class="ap-icon-single-chat-bubble"></i>Give feedback</button><span class="sp"></span><button class="ap-icon-button ghost grey small" aria-label="Report a bug" data-tip="Report a bug"><i class="ap-icon-bug"></i></button></div>`;
   }
