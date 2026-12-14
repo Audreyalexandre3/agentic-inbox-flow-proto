@@ -1097,6 +1097,21 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .fl-card { position:absolute; box-sizing:border-box; display:flex; gap:var(--ref-spacing-xxs); align-items:center; padding:var(--ref-spacing-xxxs) var(--ref-spacing-xs) var(--ref-spacing-xxxs) var(--ref-spacing-xxs); background:var(--white); border:1px solid var(--line); border-radius:var(--sys-border-radius-lg); box-shadow:0 1px 2px rgba(16,24,40,.05); pointer-events:auto; cursor:pointer; outline:none; transition:opacity .22s ease, border-color .2s ease; }
 .fl-card:focus-visible, .fl-card.sel { border-color:var(--ref-color-electric-blue-100); box-shadow:0 0 0 1px var(--ref-color-electric-blue-100); }
 .fl-card.dim { opacity:.35; }
+/* A+D: agent job under the name (First step) + "Meet your agents" tour */
+.fl-card.agt { border-color:var(--c); box-shadow:0 0 0 4px color-mix(in srgb, var(--c) 18%, transparent); opacity:1; }
+.flw-h .fl-meet { margin-left:auto; align-self:center; }
+#fl-agt { position:absolute; left:0; right:0; top:28px; height:0; } /* same origin as the mini cards (.fl-lbs) */
+.fl-agt { position:absolute; z-index:5; width:340px; box-sizing:border-box; padding:var(--ref-spacing-md); background:var(--white); border:2px solid var(--c); border-radius:var(--sys-border-radius-lg); box-shadow:0 12px 32px -12px rgba(52,69,99,.28); display:flex; flex-direction:column; gap:var(--ref-spacing-xs); transition:top .3s ease; }
+.fl-agt .pt { position:absolute; right:-9px; width:14px; height:14px; background:var(--white); border-right:2px solid var(--c); border-top:2px solid var(--c); transform:rotate(45deg); transition:top .3s ease; }
+.fl-agt .hd { display:flex; align-items:center; font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); }
+.fl-agt .hd .sp, .fl-agt .ft .sp { flex:1; }
+.fl-agt .nm2 { display:flex; align-items:center; gap:var(--ref-spacing-xxs); font:var(--sys-text-style-h3-weight) var(--sys-text-style-h3-size)/var(--sys-text-style-h3-line-height) var(--sans); }
+.fl-agt .nm2 .agg { font-size:20px; }
+.fl-agt .jb2 { margin:0; font:var(--sys-text-style-body-weight) var(--sys-text-style-body-size)/var(--sys-text-style-body-line-height) var(--sans); color:var(--fg); }
+.fl-agt .ft { display:flex; align-items:center; gap:var(--ref-spacing-xxs); margin-top:var(--ref-spacing-xxxs); }
+.fl-agt .dots { display:flex; gap:4px; }
+.fl-agt .dots i { width:6px; height:6px; border-radius:3px; background:var(--ref-color-grey-20); transition:width .2s; }
+.fl-agt .dots i.on { width:18px; background:var(--c); }
 .fl-card .fc-ic { flex:none; width:28px; height:28px; display:grid; place-items:center; border-radius:var(--sys-border-radius-lg); border:1px solid var(--line); font-size:14px; }
 .fl-card .fc-ic .fc-dot { width:8px; height:8px; border-radius:50%; background:var(--ref-color-grey-60, #8b929b); }
 .fl-card .fc-bd { flex:1; min-width:0; display:flex; flex-direction:column; gap:var(--ref-spacing-xxxs); }
@@ -1105,7 +1120,7 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .fl-card .fc-t .fl-ok { color:var(--ref-color-green-100, #1d8a52); }
 .fl-card .fc-m { display:flex; align-items:center; font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); white-space:nowrap; overflow:hidden; font-variant-numeric:tabular-nums; }
 .fl-card .fc-sep { margin:0 var(--ref-spacing-xxxs); }
-.fl-card .fc-x { display:flex; align-items:center; gap:var(--ref-spacing-xxs); margin-top:calc(-1 * var(--ref-spacing-xxxs)); font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); white-space:nowrap; }
+.fl-card .fc-x { display:flex; align-items:center; gap:var(--ref-spacing-xxs); font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); white-space:nowrap; }
 .fl-card .fc-sb { overflow:hidden; text-overflow:ellipsis; display:inline-flex; align-items:center; gap:3px; }
 .fl-card .fc-sb .fl-ok { color:var(--ref-color-green-100, #1d8a52); }
 .fl-card .fc-x .ap-button { flex:none; display:inline-flex; align-items:center; gap:var(--ref-spacing-xxs); }
@@ -1211,7 +1226,7 @@ ap-counter[hidden] { display:none; }
 </head>
 <body>
 <div class="protobar"><b>Agentic Inbox · Item flow</b><div class="fl-scw" role="group" aria-label="Prototype controls" title="Prototype only: combine situations"><span class="tg">Simulate</span>
-          <label>Stage <select data-flp="stage"></select></label><label>Profiles <select data-flp="profiles"></select></label><label>Volume <select data-flp="volume"></select></label><label>Layout <select data-flp="layout"></select></label></div><span class="sp"></span><button id="fl-dbg" hidden title="Dev only: randomize link values, add one link and drop another">Debug · shuffle flows</button><span>Fake data</span><button onclick="location.reload()">Reset</button></div>
+          <label>Stage <select data-flp="stage"></select></label><label>Profiles <select data-flp="profiles"></select></label><label>Volume <select data-flp="volume"></select></label></div><span class="sp"></span><button id="fl-dbg" hidden title="Dev only: randomize link values, add one link and drop another">Debug · shuffle flows</button><span>Fake data</span><button onclick="location.reload()">Reset</button></div>
 <div class="shell">
   <nav class="nav" id="nav"></nav>
   <nav class="snav2" id="snav" aria-label="Agentic Inbox"></nav>
@@ -1412,6 +1427,8 @@ ap-counter[hidden] { display:none; }
   // Auto agents act on their own: nothing waits for review in their feed (unsure items go to Escalations)
   const rev = (k) => S.mode[k] === "suggest";
   const autoDrain = (k) => items.filter((x) => x.status === "pending" && agOf(x) === k).map((x) => { x.status = "done"; const L = sugActs(x); const e = { lid: ++LID, ag: k, prof: x.prof, net: x.net, kind: x.k, a: x.a, txt: x.t, act: L.length ? actKey(L) : "review", by: "auto", t: Math.min(Date.now(), x.at + 2 * MIN), id: x.id, post: x.post || null }; S.log.push(e); return e.lid; });
+  // First step and No automation: every agent is in Suggest (as in the diagram), so each feed holds the items it sorted
+  { const q = QP.get("stage") || (QP.get("flow") === "onboarding" ? "first" : QP.get("flow")); if (q === "first" || q === "noauto") Object.keys(S.mode).forEach((k) => { S.mode[k] = "suggest"; }); }
   Object.keys(AG).filter((k) => S.mode[k] === "auto").forEach(autoDrain);
   const queue = () => items.filter((x) => x.status === "pending" && rev(agOf(x)) && match(asF(x))).sort((a, b) => b.at - a.at);
   const logRows = () => S.log.filter((e) => match({ ag: e.ag, prof: e.prof, kind: e.kind, post: e.post }) && (S.page !== "esc" || e.act === "resolved") && (!S.wa || (e.ag === S.wa && e.by === "you" && !["refuse", "keep"].includes(e.act)))).sort((a, b) => b.t - a.t);
@@ -2105,13 +2122,14 @@ ap-counter[hidden] { display:none; }
   const FL = { net: "All", type: "All", sel: null, hover: null };
   // Proto controls, combinable: stage × profiles connected × volume (URL: ?stage=&profiles=&volume=, old ?flow= still works)
   FL.p = (() => {
-    const q = new URLSearchParams(location.search), old = q.get("flow"), p = { stage: "week", profiles: "all", volume: "normal", layout: "bands" };
+    const q = new URLSearchParams(location.search), old = q.get("flow"), p = { stage: "week", profiles: "all", volume: "normal", layout: "cards" }; // mini cards only (the bands proposal is gone)
     if (old === "one") p.profiles = "one"; else if (old === "high") p.volume = "high"; else if (old === "onboarding") p.stage = "first"; else if (old) p.stage = old;
-    for (const k of ["stage", "profiles", "volume", "layout"]) if (q.get(k)) p[k] = q.get(k);
+    for (const k of ["stage", "profiles", "volume"]) if (q.get(k)) p[k] = q.get(k);
     return p;
   })();
   // Proto states for the diagram. ch: channel id → [share of items, escalated]; as: what each agent did; todo: fixed To review (else the live queue); mode: shown modes (else the live ones)
   const FL_SC = {
+    onboarding: { label: "Onboarding", d: "Starts from the Archie onboarding: intake questions (with the website), Connect profiles, then lands on First step while the inbox syncs" },
     week: { label: "Typical week", d: "Live queue, Engagement in Auto, the rest in Suggest" },
     noauto: { label: "No automation", d: "Every agent in Suggest", note: ["info", "Every agent is in Suggest. Nothing goes out until you approve it, so most flows are suggestions waiting for you."],
       mode: { lead: "suggest", support: "suggest", partnerships: "suggest", engagement: "suggest", moderation: "suggest" },
@@ -2125,9 +2143,10 @@ ap-counter[hidden] { display:none; }
   const FL_PROF = { one: { label: "1 · Instagram", nets: ["Instagram"] }, two: { label: "2 · Instagram, Facebook", nets: ["Instagram", "Facebook"] }, all: { label: "4 · all networks", nets: ["Instagram", "Facebook", "TikTok", "LinkedIn"] } };
   const FL_VOL = { low: { label: "Low", f: .15 }, normal: { label: "Normal", f: 1 }, hot: { label: "High on Instagram only", f: 1, hot: 8 }, high: { label: "High on every profile", f: 10 } };
   if (FL.p.stage === "empty") FL.p.stage = "first"; // the inbox syncs during onboarding, so there is no empty state any more
-  const FL_LAY = { bands: { label: "Bands" }, cards: { label: "Mini cards" } };
-  if (!FL_LAY[FL.p.layout]) FL.p.layout = "bands";
-  const flCards = () => FL.p.layout === "cards";
+  const flCards = () => true;
+  // Onboarding is not a diagram state: it opens the Archie onboarding, which comes back on First step
+  const flToOnb = () => { const u = new URLSearchParams({ step: "signup" }); if (FL.p.volume !== "normal") u.set("volume", FL.p.volume); location.href = "onboarding/?" + u.toString(); };
+  if (FL.p.stage === "onboarding") { flToOnb(); return; }
   if (!FL_SC[FL.p.stage]) FL.p.stage = "week"; if (!FL_PROF[FL.p.profiles]) FL.p.profiles = "all"; if (!FL_VOL[FL.p.volume]) FL.p.volume = "normal";
   // First step: the sync total is unknown, so numbers grow while it runs; agents reviewed are remembered for the session
   const FL_SYNC_MAX = 8; FL.syncStep = sessionStorage.getItem("fl-synced") ? FL_SYNC_MAX : 0; // the sync runs once per session
@@ -2156,7 +2175,7 @@ ap-counter[hidden] { display:none; }
   }
   // proto controls live in the top bar, so they are filled on every page
   function flFillCtl() {
-    [["stage", FL_SC], ["profiles", FL_PROF], ["volume", FL_VOL], ["layout", FL_LAY]].forEach(([k, T]) => { const el = document.querySelector(`[data-flp="${k}"]`); el.innerHTML = Object.entries(T).map(([id, v]) => `<option value="${id}" ${FL.p[k] === id ? "selected" : ""}>${v.label}</option>`).join(""); if (T[FL.p[k]].d) el.title = T[FL.p[k]].d; });
+    [["stage", FL_SC], ["profiles", FL_PROF], ["volume", FL_VOL]].forEach(([k, T]) => { const el = document.querySelector(`[data-flp="${k}"]`); el.innerHTML = Object.entries(T).map(([id, v]) => `<option value="${id}" ${FL.p[k] === id ? "selected" : ""}>${v.label}</option>`).join(""); if (T[FL.p[k]].d) el.title = T[FL.p[k]].d; });
   }
   flFillCtl();
   const flChs = () => { const sc = flSc(); return FL_CH.filter((c) => sc.ch[c.id]).map((c) => ({ ...c, share: sc.ch[c.id][0], esc: sc.ch[c.id][1] })); };
@@ -2176,6 +2195,16 @@ ap-counter[hidden] { display:none; }
   ];
   // DS icons for outcomes (mini cards)
   const FL_STI = { rc: "reply", rd: "envelope", mv: "paper-plane", lk: "heart", hd: "eye-off", dl: "trash", na: "minus" };
+  // A+D (artifact "Onboarding des agents", A+D): each agent's job, value and limit. The tour runs once after onboarding, "Meet your agents" replays it
+  const FL_JOB = {
+    lead: "Spots people ready to buy in your comments and DMs. It drafts a reply with the right product and sends the link by DM.",
+    support: "Answers customer questions about orders, shipping and returns. Its replies come from your own website and FAQ.",
+    partnerships: "Spots wholesale, creator and business requests. It thanks them, asks one question to qualify the request, then moves it to DM or email.",
+    engagement: "Likes positive comments and thanks happy customers. It suggests a short reply only when someone shares a story.",
+    moderation: "Hides spam and abusive comments, and suggests deleting scams. Real complaints stay visible so Support can answer them.",
+  };
+  const FL_AGT = ["lead", "support", "partnerships", "engagement", "moderation"];
+  FL.agt = FL.p.stage === "first" && !sessionStorage.getItem("fl-agt-seen") ? 0 : -1; // tour step, -1 = closed; runs once on First step, right after onboarding
   // items an agent could not handle: they wait in its feed, even in Auto (critical ones are escalated instead)
   const FL_NC = { lead: 6, support: 14, partnerships: 4, engagement: 10, moderation: 8 };
   // what each agent did this week (suggestions waiting for approval come from the live queue)
@@ -2192,14 +2221,17 @@ ap-counter[hidden] { display:none; }
   function flPaths() {
     const sc = flSc(), CH = flChs();
     const todo = sc.as ? {} : Object.fromEntries(Object.keys(AG).map((k) => [k, S.mode[k] === "suggest" ? items.filter((x) => x.status === "pending" && agOf(x) === k).length : 0]));
-    const key = flKey() + JSON.stringify(todo) + (sc.stopAt ? JSON.stringify(FL.extra) : "") + (sc.grow ? FL.syncStep : "");
+    // First step: an agent sorted at least the items its feed holds (pending or already reviewed), so Review never exceeds the diagram
+    const floor = sc.stopAt ? Object.fromEntries(Object.keys(AG).map((k) => [k, items.filter((x) => agOf(x) === k && !x.nw).length])) : {};
+    const key = flKey() + JSON.stringify(todo) + JSON.stringify(floor) + (sc.stopAt ? JSON.stringify(FL.extra) : "") + (sc.grow ? FL.syncStep : "");
     if (flCache && flCache.key === key) return flCache.paths;
     const gf = sc.grow ? (FL.syncStep + 2) / (FL_SYNC_MAX + 2) : 1, grow = (o) => gf === 1 ? o : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.max(1, Math.round(v * gf))]));
     const vs = (o) => sc.vf === 1 ? o : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v ? Math.max(1, Math.round(v * sc.vf)) : 0]));
     // outside First step: suggestions waiting for approval go to the outcome they suggest (hatched), "tr" = what the agent could not handle
     const SG = {}, AS = Object.fromEntries(Object.keys(AG).map((k) => {
       const src = { ...(sc.as || FL_AS)[k] };
-      if (sc.stopAt) return [k, vs(grow(src))];
+      if (sc.stopAt) { const g = vs(grow(src)), t = Object.values(g).reduce((a, b) => a + b, 0), fk = floor[k] || 0;
+        return [k, t >= fk || !t ? g : Object.fromEntries(Object.entries(g).map(([x, v]) => [x, Math.max(1, Math.round(v * fk / t))]))]; }
       const n = src.tr ?? todo[k] ?? 0; delete src.tr;
       const base = vs(src), ks = Object.keys(base), bt = ks.reduce((t, x) => t + base[x], 0), sv = vs({ n }).n || 0;
       const raw = ks.map((x) => bt ? sv * base[x] / bt : 0), fl = raw.map(Math.floor);
@@ -2245,8 +2277,11 @@ ap-counter[hidden] { display:none; }
   const flAS = () => (flCache && flCache.AS) || {};
   const flSgF = (k, st) => { if (!k || !st) return 0;
     if (!flSc().stopAt) { const t = flAS()[k]?.[st] || 0, g = (flCache && flCache.SG && flCache.SG[k]?.[st]) || 0; return t ? Math.min(1, g / t) : 0; }
-    if (flMode(k) === "auto") return 0; const t = flAS()[k]?.[st] || 0; return t ? Math.max(0, t - (FL.rev[k]?.[st] || 0)) / t : 0; };
-  const flPend = (k) => { if (!flSc().stopAt || flMode(k) === "auto") return 0; const a = flAS()[k] || {}; return Object.keys(a).reduce((t, st) => t + Math.max(0, a[st] - (FL.rev[k]?.[st] || 0)), 0); };
+    if (flMode(k) === "auto") return 0; const T = Object.values(flAS()[k] || {}).reduce((a, b) => a + b, 0); return T ? Math.min(1, flLive(k) / T) : 0; };
+  // First step: what waits for review is what really sits in the agent's feed (same number on Review, in the nav and on the agent page)
+  const flLive = (k) => items.filter((x) => x.status === "pending" && agOf(x) === k).length;
+  const flPend = (k) => !flSc().stopAt || flMode(k) === "auto" ? 0 : flLive(k);
+  const flSyncDone = () => { if (!flSc().stopAt) return; for (const k of FL_ORDER) { if (flPend(k)) FL.done.delete(k); else FL.done.add(k); } };
   const flSgN = (links) => Math.round(links.reduce((t, l) => t + l.v * flSgF(l.s.it.id, l.t.it.id), 0));
   const flHatch = () => Object.keys(AG).map((k) => `<pattern id="flh-${k}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:${AG[k].c}" opacity=".14"/><rect width="2.5" height="7" style="fill:${AG[k].c}" opacity=".5"/></pattern>`).join("");
   const FL_SOFT = "var(--ref-color-grey-20, #dde1e6)";
@@ -2280,7 +2315,7 @@ ap-counter[hidden] { display:none; }
     return { nodes, links, k, W };
   }
   // mini cards: fixed-size cards in 3 columns, flows leave and enter at the card edges
-  const FL_CW = 212, FL_CRH = 60, FL_CG = 8; // one card height for every stage: name (body bold) + a DS Review button (36px)
+  const FL_CW = 212, FL_CRH = 68, FL_CG = 8; // one card height for every stage: name (body bold) + 4px + a DS Review button (36px)
   const flBandC = (l, w) => { const x0 = l.s.x + l.s.w, x1 = l.t.x, xm = (x0 + x1) / 2, a = l.y0, b = l.y1; return `M${x0},${a} C${xm},${a} ${xm},${b} ${x1},${b} L${x1},${b + w} C${xm},${b + w} ${xm},${a + w} ${x0},${a + w} Z`; };
   function flLayoutCards(paths, W) {
     const CRH = FL_CRH;
@@ -2316,21 +2351,20 @@ ap-counter[hidden] { display:none; }
     const st = flSc().stopAt, pct = tot ? Math.round(n.v / tot * 100) : 0;
     let ic = "", col = "var(--ref-color-grey-60, #8b929b)", sub = "", cta = "";
     if (n.k === "c") { ic = `<i class="ap-icon-${FL_NI[n.it.network]}" style="color:${FL_NETC[n.it.network]}" aria-hidden="true"></i>`; col = FL_NETC[n.it.network]; }
-    else if (n.k === "a") { ic = agG(n.it.id); col = n.it.c; if (st) { const pd = flPend(n.it.id); sub = pd ? "to review" : "reviewed"; } }
+    else if (n.k === "a") {
+      ic = agG(n.it.id); col = n.it.c;
+      // First step: Review sits on the agent, one click = its feed, the counter matches what waits there
+      if (st) { const k = n.it.id, pd = flPend(k);
+        cta = pd ? `<button class="ap-button stroked grey small fl-rv" data-nav="agent:${k}" data-flrev="${k}" aria-label="Review ${pd} suggestions from ${n.it.label}">Review<ap-counter class="grey normal bg" role="marquee">${flFmt(pd)}</ap-counter></button>` : `<i class="ap-icon-rounded-check fl-ok" aria-label="Reviewed" data-tip="Reviewed"></i>`; }
+    }
     else if (n.k === "h") { ic = `<i class="ap-icon-flag" style="color:var(--ref-color-red-100)" aria-hidden="true"></i>`; col = "var(--ref-color-red-100)"; }
     else {
       ic = n.it.id === "tr" ? `<i class="ap-icon-feature-inbox" style="color:var(--ref-color-electric-blue-100)" aria-hidden="true"></i>` : `<i class="ap-icon-${FL_STI[n.it.id]}" style="color:var(--ref-color-grey-80)" aria-hidden="true"></i>`;
-      if (st) {
-        // the end of the flow carries the call to action: review what agents suggest for this outcome
-        const sg = flSgN(n.in), dn = Math.round(n.v) - sg, top = n.in.filter((l) => l.s.k === "a").sort((a, b) => b.v * flSgF(b.s.it.id, n.it.id) - a.v * flSgF(a.s.it.id, n.it.id))[0];
-        sub = dn ? `${flFmt(dn)} done` : ""; // the Review counter carries the suggested count; once all is done the card reads like a normal one
-        cta = sg && top ? `<button class="ap-button stroked grey small fl-rv" data-nav="agent:${top.s.it.id}" data-flrevs="${n.it.id}" aria-label="Review ${sg} suggested ${n.it.label}">Review<ap-counter class="grey normal bg" role="marquee">${flFmt(sg)}</ap-counter></button>` : `<i class="ap-icon-rounded-check fl-ok" aria-label="Done"></i>`;
-      }
     }
-    return `<div class="fl-card k-${n.k}" data-fl-node="${n.id}" data-fl-lb="${n.id}" ${n.k === "a" && st ? `data-vl="${flFmt(flPend(n.it.id) || n.v)}"` : ""} tabindex="0" role="button" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px;--ci:${n.ci}">
+    return `<div class="fl-card k-${n.k}" data-fl-node="${n.id}" data-fl-lb="${n.id}" tabindex="0" role="button" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px;--ci:${n.ci};--c:${col}">
       <span class="fc-ic">${ic}</span><div class="fc-bd"><div class="fc-t"><b class="nm">${n.it.label}</b>${cta && !cta.startsWith("<button") ? cta : ""}</div>
       ${cta.startsWith("<button") ? `<div class="fc-x">${cta}${sub ? `<span class="fc-sb">${sub}</span>` : ""}</div>`
-        : `<div class="fc-m"><span class="vl">${n.k === "a" && st ? flFmt(flPend(n.it.id) || n.v) : flFmt(n.v)}</span>&nbsp;${n.k === "a" && sub ? sub : "items"}<span class="fc-sep">·</span><span class="fl-pc">${pct}% of all</span></div>`}</div></div>`;
+        : `<div class="fc-m"><span class="vl">${flFmt(n.v)}</span>&nbsp;${n.k === "a" && st ? "items · reviewed" : "items"}<span class="fc-sep">·</span><span class="fl-pc">${pct}% of all</span></div>`}</div></div>`;
   }
   const flBand = (l, w) => { const x0 = l.s.x + FL_NW, x1 = l.t.x, xm = (x0 + x1) / 2, a = l.y0, b = l.y1; return `M${x0},${a} C${xm},${a} ${xm},${b} ${x1},${b} L${x1},${b + w} C${xm},${b + w} ${xm},${a + w} ${x0},${a + w} Z`; };
   const flNodeC = (n) => n.k === "c" ? "var(--ref-color-grey-80)" : n.k === "a" ? n.it.c : n.k === "h" ? (n.it.id === "you" ? "var(--ref-color-red-100)" : "var(--ref-color-grey-100)") : n.it.id === "tr" ? "var(--ref-color-electric-blue-100)" : "var(--ref-color-grey-60, #8b929b)";
@@ -2459,7 +2493,7 @@ ap-counter[hidden] { display:none; }
     if (!box) return;
     let intro = false;
     if (!box.dataset.ready) {
-      box.innerHTML = `<div class="flw-h"><h2>Where items go</h2><span>This week · from channel to outcome</span>
+      box.innerHTML = `<div class="flw-h"><h2>Where items go</h2><span>This week · from channel to outcome</span><button class="ap-button stroked grey small fl-meet" data-flagt="0"><i class="ap-icon-play"></i>Meet your agents</button>
           </div>
 
         <div id="fl-note"></div>
@@ -2467,7 +2501,7 @@ ap-counter[hidden] { display:none; }
         <div class="fl-k" id="fl-k"></div>
         <div class="flw-g"><div class="fl-cw"><div id="fl-empty"></div><div class="flw-ch" id="fl-ch"></div>
           <svg id="fl-svg" role="img" aria-label="Where items go, from channel to outcome"><defs id="fl-defs"></defs><g id="fl-base"></g><g id="fl-ov"></g><g id="fl-nodes"></g></svg>
-          <div class="fl-lbs" id="fl-lbs"></div>
+          <div class="fl-lbs" id="fl-lbs"></div><div id="fl-agt"></div>
 </div>
         <aside class="fl-p" id="fl-p" aria-live="polite"></aside></div>`;
       box.dataset.ready = "1";
@@ -2476,6 +2510,7 @@ ap-counter[hidden] { display:none; }
     flFull(intro);
   }
   function flFull(intro) {
+    flSyncDone();
     const chip = (grp, v, on, ico) => `<button class="chip" data-fl${grp}="${v}" aria-pressed="${on}">${ico ? `<i class="ap-icon-${ico}" aria-hidden="true"></i>` : ""}${v}</button>`;
     const nets = [...new Set(flChs().map((c) => c.network))];
     if (FL.net !== "All" && !nets.includes(FL.net)) FL.net = "All";
@@ -2507,7 +2542,7 @@ ap-counter[hidden] { display:none; }
     flKpis(paths);
     const st = flSc().stopAt;
     flWaveDefs(W, H);
-    document.getElementById("fl-ch").innerHTML = FLL.cards ? ["Network and channel", "Handled by", st ? "Suggested outcome" : "Outcome"].map((t, ci) => `<span style="left:${ci === 0 ? 0 : ci === 1 ? (W - FLL.CW) / 2 : W - FLL.CW}px">${t}</span>`).join("") : FL_COLS.map((c, ci) => ci === FL_COLS.length - 1 ? (st ? `<span style="left:${flXs()[ci] * (W - FL_NW)}px">Suggested outcome</span>` : `<span style="right:0">${c.t}</span>`) : `<span style="left:${flXs()[ci] * (W - FL_NW)}px">${c.t}</span>`).join("");
+    document.getElementById("fl-ch").innerHTML = FLL.cards ? ["Where it comes from", "Who handles it", st ? "What they suggest" : "What happened"].map((t, ci) => `<span style="left:${ci === 0 ? 0 : ci === 1 ? (W - FLL.CW) / 2 : W - FLL.CW}px">${t}</span>`).join("") : FL_COLS.map((c, ci) => ci === FL_COLS.length - 1 ? (st ? `<span style="left:${flXs()[ci] * (W - FL_NW)}px">Suggested outcome</span>` : `<span style="right:0">${c.t}</span>`) : `<span style="left:${flXs()[ci] * (W - FL_NW)}px">${c.t}</span>`).join("");
     const L = [...FLL.links.values()];
     document.getElementById("fl-cls")?.remove();
     document.getElementById("fl-base").innerHTML = `<defs>${flHatch()}</defs>` + L.map((l) => flLane(l, st)).join("");
@@ -2533,16 +2568,38 @@ ap-counter[hidden] { display:none; }
   function flKpis(paths) {
     // key figures for the current filter
     const tot = paths.reduce((s, p) => s + p.v, 0), ag = paths.filter((p) => p.h === "agents").reduce((s, p) => s + p.v, 0), tr = paths.filter((p) => p.s === "tr").reduce((s, p) => s + p.v, 0);
-    const st = flSc().stopAt, syncing = flSc().grow && FL.syncStep < FL_SYNC_MAX, trN = Math.round(paths.reduce((t, p) => t + p.v * flSgF(p.a, p.s), 0)) + tr;
+    const st = flSc().stopAt, syncing = flSc().grow && FL.syncStep < FL_SYNC_MAX, trN = st ? FL_ORDER.reduce((t, k) => t + flPend(k), 0) + tr : Math.round(paths.reduce((t, p) => t + p.v * flSgF(p.a, p.s), 0)) + tr;
     document.getElementById("fl-k").innerHTML = `<div><span>${st ? "Items synced so far" : "Items this week"}</span><b>${flFmt(tot)}${st && syncing ? `<small>and counting</small>` : ""}</b></div>
       <div><span><i style="background:var(--ref-color-grey-100)"></i>${st ? "Sorted to an agent" : "Handled by your agents"}</span><b>${flPct(ag, tot)}<small>${flFmt(ag)}</small></b></div>
       <div><span><i style="background:var(--ref-color-electric-blue-100)"></i>${st ? "Suggestions to review" : "Waiting for your review"}</span><b>${flFmt(trN)}</b></div>
       <div><span><i style="background:var(--ref-color-red-100)"></i>Escalated to you</span><b>${flFmt(tot - ag)}</b></div>`;
   }
   // hover and selection only touch the overlay, the dimming and the labels: no relayout, so transitions run
+  // A: the tour card sits over the channel column and points at the agent
+  function flAgTour() {
+    const el = document.getElementById("fl-agt"); if (!el) return;
+    document.querySelectorAll(".fl-card.agt").forEach((c) => c.classList.remove("agt"));
+    const k = FL_AGT[FL.agt], n = k && FLL && FLL.nodes.get("a:" + k);
+    if (FL.agt < 0 || !n || S.page !== "overview") { el.innerHTML = ""; el.dataset.k = ""; return; }
+    document.querySelector(`.fl-card[data-fl-node="a:${k}"]`)?.classList.add("agt");
+    const a = AG[k], j = FL_JOB[k], i = FL.agt, last = i === FL_AGT.length - 1, cy = n.y + n.h / 2, H = FLL.H || 480;
+    if (el.dataset.k !== String(i)) {
+      el.dataset.k = i;
+      el.innerHTML = `<section class="fl-agt" role="dialog" aria-label="Meet your agents" style="--c:${a.c}"><span class="pt" aria-hidden="true"></span>
+        <div class="hd"><span>Meet your agents · ${i + 1} of ${FL_AGT.length}</span><span class="sp"></span><button class="ap-link standalone small" data-flagt="skip">Skip tour</button></div>
+        <div class="nm2">${agG(k)}${a.name}</div>
+        <p class="jb2">${j}</p>
+        <div class="ft"><span class="dots" aria-hidden="true">${FL_AGT.map((_, x) => `<i class="${x === i ? "on" : ""}"></i>`).join("")}</span><span class="sp"></span>
+          ${i ? `<button class="ap-button ghost grey small" data-flagt="back">Back</button>` : ""}
+          <button class="ap-button primary blue small" data-flagt="${last ? "done" : "next"}">${last ? "Start reviewing" : "Next agent"}${last ? "" : `<i class="ap-icon-arrow-right"></i>`}</button></div></section>`;
+    }
+    const card = el.firstElementChild, h = card.offsetHeight, top = Math.max(0, Math.min(H - h, cy - 70));
+    card.style.top = top + "px"; card.style.left = Math.max(0, n.x - 340 - 20) + "px";
+    card.querySelector(".pt").style.top = (cy - top - 9) + "px";
+  }
   function flFocus() {
     const svg = document.getElementById("fl-svg"); if (!svg || !FLL) return;
-    const paths = flAll(), focus = FL.hover || (FL.sel && FLL.nodes.has(FL.sel) ? FL.sel : null);
+    const paths = flAll(), agtK = FL.agt >= 0 && FLL.nodes.has("a:" + FL_AGT[FL.agt]) ? "a:" + FL_AGT[FL.agt] : null, focus = FL.hover || (FL.sel && FLL.nodes.has(FL.sel) ? FL.sel : null) || agtK;
     const fp = focus ? paths.filter((p) => focus.split("|").every((f) => flHas(p, f))) : null;
     svg.classList.toggle("has-focus", !!focus);
     let ov = "";
@@ -2562,6 +2619,7 @@ ap-counter[hidden] { display:none; }
       const vl = lb.querySelector(".vl"); if (vl) vl.innerHTML = fv !== null ? `<b>${flFmt(fv)}</b> / ${flFmt(n.v)}` : (lb.dataset.vl || flFmt(n.v));
     }
     flPanel(paths);
+    flAgTour();
   }
   function flGroup(P, k) { const m = new Map(); P.forEach((p) => { if (p[k]) m.set(p[k], (m.get(p[k]) || 0) + p.v); }); return flItems(k).filter((x) => m.has(x.id)).map((x) => ({ x, v: m.get(x.id) })); }
   // First step: one call to action per agent, in place of the outcome column, with a dashed link from the agent
@@ -2670,23 +2728,16 @@ ap-counter[hidden] { display:none; }
   document.addEventListener("click", (e) => {
     if (e.target.closest && e.target.closest("[data-flconnect]")) toast("Connect profiles opens here");
   });
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest("[data-flrevs]"); if (!b) return;
-    const st = b.dataset.flrevs, A = flAS();
-    for (const k in A) if (A[k][st]) { FL.rev[k] = { ...(FL.rev[k] || {}), [st]: A[k][st] }; if (!flPend(k)) FL.done.add(k); }
-    flSave();
-  }, true);
-  document.addEventListener("click", (e) => {
-    const b = e.target.closest && e.target.closest("[data-flrev]"); if (!b) return;
-    const k = b.dataset.flrev; FL.done.add(k); FL.rev[k] = { ...(flAS()[k] || {}) }; flSave();
-  }, true);
   setInterval(() => { // after the sync, new comments and DMs keep coming in: 1 or 2 items every few seconds, to a random agent
     if (!flSc().stopAt || FL.syncStep < FL_SYNC_MAX || S.page !== "overview" || FL.hover || FL.sel || !document.getElementById("fl-svg")) return;
     if (Object.values(FL.extra).reduce((t, o) => t + Object.values(o).reduce((a, b) => a + b, 0), 0) >= 40) return;
     const ks = FL.done.size && Math.random() < .7 ? [...FL.done] : FL_ORDER, k = ks[Math.floor(Math.random() * ks.length)];
     const a = flAS()[k] || {}, sts = Object.keys(a).filter((x) => a[x]); if (!sts.length) return;
     let r = Math.random() * sts.reduce((t, x) => t + a[x], 0), st = sts[0]; for (const x of sts) { r -= a[x]; if (r <= 0) { st = x; break; } }
-    FL.extra[k] = FL.extra[k] || {}; FL.extra[k][st] = (FL.extra[k][st] || 0) + 1 + (Math.random() < .3 ? 1 : 0); flSave(); flFull(false);
+    const n = 1 + (Math.random() < .3 ? 1 : 0), tpl = items.filter((x) => agOf(x) === k);
+    FL.extra[k] = FL.extra[k] || {}; FL.extra[k][st] = (FL.extra[k][st] || 0) + n; flSave();
+    for (let i = 0; i < n && tpl.length; i++) { const { id, status, at, prof, f, ...o } = tpl[Math.floor(Math.random() * tpl.length)]; I({ ...o, ago: 0, nw: 1 }); } // same item shape, arrives now
+    $("#snav").innerHTML = snav(); flFull(false); // nav counters follow, the diagram stays in place
   }, 6000);
   setInterval(() => {
     if (!flSc().grow || FL.syncStep >= FL_SYNC_MAX || S.page !== "overview" || FL.hover || FL.sel || !document.getElementById("fl-svg")) return;
@@ -2694,12 +2745,22 @@ ap-counter[hidden] { display:none; }
   }, 2500);
   document.addEventListener("change", (e) => {
     const k = e.target.dataset && e.target.dataset.flp; if (!k) return;
+    if (k === "stage" && e.target.value === "onboarding") { FL.p.stage = "onboarding"; flToOnb(); return; }
     FL.p[k] = e.target.value; FL.sel = null; FL.hover = null; flCache = null; if (k === "stage") FL.syncStep = 0;
-    if (k !== "layout") { FL.done.clear(); FL.rev = {}; FL.extra = {}; flSave(); if (k === "stage") sessionStorage.removeItem("fl-synced"); }
-    if (k === "layout") { const b = document.getElementById("flow"); if (b) delete b.dataset.ready; } // redraw with the intro
-    const u = new URL(location.href), def = { stage: "week", profiles: "all", volume: "normal", layout: "bands" }; u.searchParams.delete("flow");
+    FL.done.clear(); FL.rev = {}; FL.extra = {}; flSave(); if (k === "stage") sessionStorage.removeItem("fl-synced");
+    const u = new URL(location.href), def = { stage: "week", profiles: "all", volume: "normal" }; u.searchParams.delete("flow"); u.searchParams.delete("layout");
     for (const x in def) { if (FL.p[x] === def[x]) u.searchParams.delete(x); else u.searchParams.set(x, FL.p[x]); } history.replaceState(null, "", u);
+    if (k === "stage") { sessionStorage.removeItem("fl-agt-seen"); location.reload(); return; } // agent modes and feeds follow the stage, so start from a clean state
     render();
+  });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-flagt]"); if (!b) return;
+    const v = b.dataset.flagt;
+    if (v === "next") FL.agt = Math.min(FL_AGT.length - 1, FL.agt + 1);
+    else if (v === "back") FL.agt = Math.max(0, FL.agt - 1);
+    else if (v === "skip" || v === "done") { FL.agt = -1; sessionStorage.setItem("fl-agt-seen", "1"); }
+    else { FL.agt = 0; FL.sel = null; FL.hover = null; }
+    flFocus();
   });
   document.addEventListener("keydown", (e) => {
     const r = e.target.closest && e.target.closest("[data-flrow]");
