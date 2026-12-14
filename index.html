@@ -66,9 +66,9 @@ h1, h2, h3, p { margin:0; }
 /* main */
 .main { overflow:auto; min-height:0; }
 .wrap { max-width:1120px; margin:0 auto; padding:0 var(--ref-spacing-lg, 32px) 80px; }
-.hd { display:flex; align-items:flex-end; gap:var(--ref-spacing-md); padding:28px 0 16px; }
-.hd h1 { font-size:var(--sys-text-style-h1-size, 24px); line-height:1.2; letter-spacing:-.01em; }
-.hd p { color:var(--muted); margin-top:4px; }
+.hd { display:flex; align-items:flex-end; gap:var(--ref-spacing-md); padding:var(--ref-spacing-md) 0 var(--ref-spacing-sm); }
+.hd h1 { font:var(--sys-text-style-h1-weight) var(--sys-text-style-h1-size)/var(--sys-text-style-h1-line-height) var(--sans); }
+.hd p { font:var(--sys-text-style-body-weight) var(--sys-text-style-body-size)/var(--sys-text-style-body-line-height) var(--sans); color:var(--muted); margin-top:var(--ref-spacing-xxxs); }
 /* DS segmented control (libs/ui-components/segmented-control, not in CSS-UI yet) */
 .ap-segmented-control { display:inline-flex; align-items:center; }
 .ap-segmented-control__segment { display:inline-flex; align-items:center; justify-content:center; gap:var(--ref-spacing-xxs); box-sizing:border-box; min-height:36px; margin:0; padding:var(--ref-spacing-xxs) var(--ref-spacing-sm); border:1px solid var(--ref-color-grey-20); background-color:var(--ref-color-white); color:var(--ref-color-grey-100); font-family:var(--ref-font-family); font-size:var(--ref-font-size-sm); font-weight:var(--ref-font-weight-bold); line-height:var(--ref-font-line-height-md); white-space:nowrap; cursor:pointer; transition:color .15s ease, border-color .15s ease, background-color .15s ease; position:relative; }
@@ -1026,74 +1026,112 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .esc-it.c6 .esc-sentl { margin-right:40px; }
 
 /* V25 · item flow (Sankey) on the overview */
-.flw { background:var(--white); border:1px solid var(--line); border-radius:16px; padding:24px 28px; }
-.flw-h { display:flex; align-items:baseline; gap:10px; margin-bottom:16px; }
-.flw-h h2 { font-size:18px; margin:0; }
-.flw-h > span { color:var(--muted); font-size:var(--sys-text-style-caption-size); }
-.flw-f { display:flex; flex-wrap:wrap; gap:8px 20px; align-items:center; margin-bottom:20px; }
-.flw-f .chips > span { color:var(--muted); font-size:var(--sys-text-style-caption-size); margin-right:2px; }
-.fl-k { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-bottom:28px; }
-.fl-k > div { background:var(--soft); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
-.fl-k span { color:var(--muted); font-size:var(--sys-text-style-caption-size); display:flex; align-items:center; gap:6px; }
+.flw { background:var(--white); border:1px solid var(--line); border-radius:16px; padding:var(--ref-spacing-md); }
+.flw-h { display:flex; align-items:baseline; gap:var(--ref-spacing-xxs); margin-bottom:var(--ref-spacing-sm); }
+.flw-h h2 { font:var(--sys-text-style-h2-weight) var(--sys-text-style-h2-size)/var(--sys-text-style-h2-line-height) var(--sans); margin:0; }
+.flw-h > span { font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); }
+.flw-f { display:flex; flex-wrap:wrap; gap:var(--ref-spacing-xxs) var(--ref-spacing-md); align-items:center; margin-bottom:var(--ref-spacing-sm); }
+.flw-f .chips > span { font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); margin-right:var(--ref-spacing-xxxs); }
+.fl-k { display:grid; grid-template-columns:repeat(4, 1fr); gap:var(--ref-spacing-xs); margin-bottom:var(--ref-spacing-md); }
+.fl-k > div { background:var(--soft); border-radius:var(--sys-border-radius-lg); padding:var(--ref-spacing-xxs) var(--ref-spacing-xs); display:flex; flex-direction:column; gap:0; }
+.fl-k span { font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); display:flex; align-items:center; gap:var(--ref-spacing-xxxs); }
 .fl-k span i { width:8px; height:8px; border-radius:50%; display:inline-block; }
-.fl-k b { font-size:26px; line-height:1.1; font-weight:700; letter-spacing:-.02em; color:var(--fg); font-variant-numeric:tabular-nums; }
-.fl-k b small { font-size:13px; font-weight:500; color:var(--muted); margin-left:4px; letter-spacing:0; }
-.flw-g { display:flex; flex-direction:column; gap:24px; }
+.fl-k b { font:var(--sys-text-style-h1-weight) var(--sys-text-style-h1-size)/var(--sys-text-style-h1-line-height) var(--sans); color:var(--fg); font-variant-numeric:tabular-nums; }
+.fl-k b small { font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); margin-left:var(--ref-spacing-xxxs); }
+.flw-g { display:flex; flex-direction:column; gap:var(--ref-spacing-sm); }
+/* selection: one compact block, same figures as the cards, the feed as the main action */
+.fl-ps { grid-column:1/-1; display:flex; flex-direction:column; gap:var(--ref-spacing-xxs); }
+.fl-ps-h { display:flex; align-items:center; gap:var(--ref-spacing-xs); margin-bottom:var(--ref-spacing-xxxs); }
+.fl-ps-h h3 { font:var(--sys-text-style-h3-weight) var(--sys-text-style-h3-size)/var(--sys-text-style-h3-line-height) var(--sans); margin:0; display:flex; align-items:center; gap:var(--ref-spacing-xxs); }
+.fl-ps-h .m { font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); font-variant-numeric:tabular-nums; }
+.fl-ps-h .acts { margin:0 0 0 auto; display:flex; gap:var(--ref-spacing-xxs); }
+.fl-ps-h .ap-button { display:inline-flex; align-items:center; gap:var(--ref-spacing-xxs); white-space:nowrap; }
+.fl-ps-g { display:flex; align-items:baseline; gap:var(--ref-spacing-xs); }
+.fl-ps-g .lb { flex:none; width:72px; font:var(--sys-text-style-caption-bold-weight) var(--sys-text-style-caption-bold-size)/var(--sys-text-style-caption-bold-line-height) var(--sans); color:var(--muted); }
+.fl-ps-g .its { display:flex; flex-wrap:wrap; gap:var(--ref-spacing-xxxs) var(--ref-spacing-md); }
+.fl-ps-g .fl-psi { display:inline-flex; align-items:baseline; gap:var(--ref-spacing-xxxs); font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); white-space:nowrap; }
+.fl-ps-g .fl-psi b { font-weight:var(--sys-text-style-caption-bold-weight); color:var(--fg); font-variant-numeric:tabular-nums; }
 .fl-cw { position:relative; }
-.flw-ch { position:relative; height:22px; margin-bottom:14px; color:var(--muted); font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+.flw-ch { position:relative; height:16px; margin-bottom:var(--ref-spacing-xs); font:var(--sys-text-style-caption-bold-weight) var(--sys-text-style-caption-bold-size)/var(--sys-text-style-caption-bold-line-height) var(--sans); color:var(--muted); }
 .flw-ch span { position:absolute; top:0; }
 .flw svg { display:block; width:100%; overflow:visible; }
-#fl-base path { opacity:.5; transition:opacity .2s ease; }
-#fl-svg.has-focus #fl-base path { opacity:.08; }
-#fl-ov path { opacity:.85; animation:flIn .2s ease-out; pointer-events:none; }
+/* lanes: the band (fill-opacity .35) + a copy masked by one light wave that crosses the whole chart */
+#fl-base .fl-l { fill-opacity:.35; transition:opacity .22s ease; }
+#fl-base .fl-l.soft { fill-opacity:.5; }
+#fl-base .fl-l.hatch { fill-opacity:.75; }
+#fl-base .wave { fill-opacity:.5; pointer-events:none; transition:opacity .22s ease; }
+#fl-svg.has-focus #fl-base .fl-l { opacity:.22; }
+#fl-svg.has-focus #fl-base .wave { opacity:.15; }
+#fl-ov path { pointer-events:none; }
+#fl-ov .ovb { fill-opacity:.6; }
+#fl-ov .wave { fill-opacity:.5; }
+#fl-svg.intro .lane { animation:flDraw 1100ms cubic-bezier(.32,.72,.24,1) both; }
+@keyframes flDraw { from { clip-path:inset(-2px 100% -2px 0); opacity:.3; } to { clip-path:inset(-2px 0); opacity:1; } }
 .fl-l { cursor:pointer; }
 .fl-n { cursor:pointer; outline:none; }
 .fl-n .bar { transition:opacity .25s ease; }
 .fl-n.dim .bar { opacity:.25; }
 .fl-n:focus-visible .bar { stroke:var(--ref-color-electric-blue-100); stroke-width:2px; }
-.fl-lbs { position:absolute; left:0; right:0; top:36px; height:480px; pointer-events:none; }
-.fl-lb { position:absolute; transform:translateY(-50%); display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font-size:12.5px; line-height:18px;
+.fl-lbs { position:absolute; left:0; right:0; top:28px; height:480px; pointer-events:none; }
+.fl-lb { position:absolute; transform:translateY(-50%); display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans);
   padding:3px 9px 3px 7px; border-radius:6px; background:var(--white); border:1px solid var(--line); transition:opacity .2s ease; }
 .fl-lb.r { transform:translate(-100%,-50%); }
 .fl-lb.dim { opacity:.3; }
 .fl-lb.sel { border-color:var(--ref-color-electric-blue-100); box-shadow:0 0 0 1px var(--ref-color-electric-blue-100); }
-.fl-lb .nm { font-weight:600; color:var(--fg); }
+.fl-lb .nm { font-weight:var(--sys-text-style-caption-bold-weight); color:var(--fg); }
 .fl-lb .vl { color:var(--muted); font-variant-numeric:tabular-nums; }
-.fl-lb .vl b { color:var(--fg); font-weight:600; }
+.fl-lb .vl b { color:var(--fg); font-weight:var(--sys-text-style-caption-bold-weight); }
 .fl-lb > i[class^="ap-icon"] { font-size:14px; line-height:1; }
-.fl-lb.big { font-size:13.5px; padding:6px 12px 6px 9px; }
-.fl-lb.big .vl { font-size:12.5px; }
+.fl-lb.big { font:var(--sys-text-style-body-weight) var(--sys-text-style-body-size)/var(--sys-text-style-body-line-height) var(--sans); padding:var(--ref-spacing-xxxs) var(--ref-spacing-xs) var(--ref-spacing-xxxs) var(--ref-spacing-xxs); }
+.fl-lb.big .vl { font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); }
 .fl-lb.hub > i { font-size:16px; }
 @keyframes flIn { from { opacity:0; } }
 @keyframes flWipe { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
 @keyframes flPop { from { opacity:0; transform:scaleY(.2); } }
 @keyframes flFade { from { opacity:0; transform:translateY(-50%) translateX(-6px); } }
 @keyframes flFadeR { from { opacity:0; transform:translate(-100%,-50%) translateX(6px); } }
-#fl-svg.intro #fl-base { animation:flWipe 1.1s cubic-bezier(.25,.7,.2,1) both .15s; }
 #fl-svg.intro .fl-n .bar { transform-box:fill-box; transform-origin:center; animation:flPop .45s cubic-bezier(.3,1.4,.5,1) both; animation-delay:calc(var(--ci) * 180ms); }
 .fl-lbs.intro .fl-lb { animation:flFade .4s ease-out both; animation-delay:calc(var(--ci) * 180ms + 250ms); }
 .fl-lbs.intro .fl-lb.r { animation-name:flFadeR; }
-.fl-p { border-top:1px solid var(--line); padding-top:20px; display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px 32px; align-items:start; }
-.fl-p h3 { font-size:16px; margin:0; display:flex; align-items:center; gap:8px; }
+/* mini cards layout */
+.fl-card { position:absolute; box-sizing:border-box; display:flex; gap:var(--ref-spacing-xxs); align-items:center; padding:var(--ref-spacing-xxxs) var(--ref-spacing-xs) var(--ref-spacing-xxxs) var(--ref-spacing-xxs); background:var(--white); border:1px solid var(--line); border-radius:var(--sys-border-radius-lg); box-shadow:0 1px 2px rgba(16,24,40,.05); pointer-events:auto; cursor:pointer; outline:none; transition:opacity .22s ease, border-color .2s ease; }
+.fl-card:focus-visible, .fl-card.sel { border-color:var(--ref-color-electric-blue-100); box-shadow:0 0 0 1px var(--ref-color-electric-blue-100); }
+.fl-card.dim { opacity:.35; }
+.fl-card .fc-ic { flex:none; width:28px; height:28px; display:grid; place-items:center; border-radius:var(--sys-border-radius-lg); border:1px solid var(--line); font-size:14px; }
+.fl-card .fc-ic .fc-dot { width:8px; height:8px; border-radius:50%; background:var(--ref-color-grey-60, #8b929b); }
+.fl-card .fc-bd { flex:1; min-width:0; display:flex; flex-direction:column; gap:var(--ref-spacing-xxxs); }
+.fl-card .fc-t { display:flex; align-items:center; gap:var(--ref-spacing-xxxs); }
+.fl-card .nm { flex:1; min-width:0; font:var(--sys-text-style-body-bold-weight) var(--sys-text-style-body-bold-size)/var(--sys-text-style-body-bold-line-height) var(--sans); color:var(--fg); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.fl-card .fc-t .fl-ok { color:var(--ref-color-green-100, #1d8a52); }
+.fl-card .fc-m { display:flex; align-items:center; font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); white-space:nowrap; overflow:hidden; font-variant-numeric:tabular-nums; }
+.fl-card .fc-sep { margin:0 var(--ref-spacing-xxxs); }
+.fl-card .fc-x { display:flex; align-items:center; gap:var(--ref-spacing-xxs); margin-top:calc(-1 * var(--ref-spacing-xxxs)); font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); white-space:nowrap; }
+.fl-card .fc-sb { overflow:hidden; text-overflow:ellipsis; display:inline-flex; align-items:center; gap:3px; }
+.fl-card .fc-sb .fl-ok { color:var(--ref-color-green-100, #1d8a52); }
+.fl-card .fc-x .ap-button { flex:none; display:inline-flex; align-items:center; gap:var(--ref-spacing-xxs); }
+@keyframes flFadeC { from { opacity:0; transform:translateX(-6px); } }
+.fl-lbs.intro .fl-card { animation:flFadeC .4s ease-out both; animation-delay:calc(var(--ci) * 160ms); }
+.fl-p { border-top:1px solid var(--line); padding-top:var(--ref-spacing-sm); display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:var(--ref-spacing-sm) var(--ref-spacing-lg); align-items:start; }
+.fl-p h3 { font:var(--sys-text-style-h3-weight) var(--sys-text-style-h3-size)/var(--sys-text-style-h3-line-height) var(--sans); margin:0; display:flex; align-items:center; gap:var(--ref-spacing-xxs); }
 .fl-p h3 .agg { font-size:18px; }
-.fl-p .kpi { font-size:26px; font-weight:700; margin-top:6px; letter-spacing:-.02em; }
-.fl-p .kpi small { font-size:var(--sys-text-style-caption-size); color:var(--muted); font-weight:400; margin-left:6px; letter-spacing:0; }
-.fl-p .hint { color:var(--muted); font-size:var(--sys-text-style-caption-size); margin:0; }
-.fl-p h4 { font-size:var(--sys-text-style-caption-size); color:var(--muted); font-weight:600; margin:0 0 10px; }
-.fl-r { display:grid; grid-template-columns:1fr auto; gap:4px 8px; margin-bottom:10px; font-size:var(--sys-text-style-caption-size); }
+.fl-p .kpi { font:var(--sys-text-style-h1-weight) var(--sys-text-style-h1-size)/var(--sys-text-style-h1-line-height) var(--sans); margin-top:var(--ref-spacing-xxxs); }
+.fl-p .kpi small { font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); margin-left:var(--ref-spacing-xxxs); }
+.fl-p .hint { font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); color:var(--muted); margin:0; }
+.fl-p h4 { font:var(--sys-text-style-caption-bold-weight) var(--sys-text-style-caption-bold-size)/var(--sys-text-style-caption-bold-line-height) var(--sans); color:var(--muted); margin:0 0 var(--ref-spacing-xxs); }
+.fl-r { display:grid; grid-template-columns:1fr auto; gap:var(--ref-spacing-xxxs) var(--ref-spacing-xxs); margin-bottom:var(--ref-spacing-xxs); font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); }
 .fl-r .n { color:var(--muted); font-variant-numeric:tabular-nums; }
 .fl-r .b { grid-column:1/-1; height:6px; border-radius:3px; background:var(--soft); overflow:hidden; }
 .fl-r .b i { display:block; height:100%; border-radius:3px; transition:width .35s ease; }
 .fl-at { grid-column:1/-1; display:flex; flex-direction:column; }
-.fl-ar { display:grid; grid-template-columns:minmax(160px,1.4fr) 130px 80px 90px minmax(180px,2fr) auto; align-items:center; gap:12px; padding:10px 12px; border-radius:0; font-size:13px; cursor:pointer; transition:background .15s; }
+.fl-ar { display:grid; grid-template-columns:minmax(160px,1.4fr) 130px 80px 90px minmax(180px,2fr) auto; align-items:center; gap:var(--ref-spacing-xs); padding:var(--ref-spacing-xxxs) var(--ref-spacing-xs); border-radius:0; font:var(--sys-text-style-body-weight) var(--sys-text-style-body-size)/var(--sys-text-style-body-line-height) var(--sans); cursor:pointer; transition:background .15s; }
 .fl-ar + .fl-ar { border-top:1px solid var(--line); }
 .fl-ar:not(.hd):hover, .fl-ar.on { background:var(--soft); }
 .fl-ar:focus-visible { outline:2px solid var(--ref-color-electric-blue-100); outline-offset:-2px; }
-.fl-ar.hd { cursor:default; padding-top:0; color:var(--muted); font-size:var(--sys-text-style-caption-size); font-weight:600; }
-.fl-ar .nm { display:flex; align-items:center; gap:8px; }
-.fl-ar .nm b { font-weight:600; }
+.fl-ar.hd { cursor:default; padding-top:0; padding-bottom:var(--ref-spacing-xxs); color:var(--muted); font:var(--sys-text-style-caption-bold-weight) var(--sys-text-style-caption-bold-size)/var(--sys-text-style-caption-bold-line-height) var(--sans); }
+.fl-ar .nm { display:flex; align-items:center; gap:var(--ref-spacing-xxs); }
+.fl-ar .nm b { font-weight:var(--sys-text-style-body-bold-weight); }
 .fl-ar .n { text-align:right; font-variant-numeric:tabular-nums; }
-.fl-ar .tr { color:var(--ref-color-electric-blue-100); font-weight:600; }
+.fl-ar .tr { color:var(--ref-color-electric-blue-100); font-weight:var(--sys-text-style-body-bold-weight); }
 .fl-ar .mu { color:var(--muted); }
 .fl-ar .top { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .fl-scw label { display:flex; align-items:center; gap:6px; }
@@ -1106,8 +1144,8 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .protobar .fl-scw select { color:var(--white); background:transparent; border-color:var(--ref-color-grey-100, #5c6778); padding:2px 6px; }
 .protobar .fl-scw select option { color:var(--fg); background:var(--white); }
 .flw-h h2, .flw-h > span { white-space:nowrap; }
-.fl-note { display:flex; align-items:flex-start; gap:8px; padding:10px 14px; border-radius:8px; margin:-4px 0 16px; font-size:13px; background:var(--ref-color-electric-blue-05); color:var(--fg); }
-.fl-note i { color:var(--ref-color-electric-blue-100); font-size:16px; line-height:20px; }
+.fl-note { display:flex; align-items:flex-start; gap:var(--ref-spacing-xxs); padding:var(--ref-spacing-xxs) var(--ref-spacing-xs); border-radius:var(--sys-border-radius-lg); margin:0 0 var(--ref-spacing-sm); font:var(--sys-text-style-body-weight) var(--sys-text-style-body-size)/var(--sys-text-style-body-line-height) var(--sans); background:var(--ref-color-electric-blue-05); color:var(--fg); }
+.fl-note i { color:var(--ref-color-electric-blue-100); font-size:16px; line-height:18px; }
 .fl-note.warn { background:var(--ref-color-orange-05, #fff3eb); }
 .fl-note.warn i { color:var(--ref-color-orange-100); }
 #flow.is-empty .flw-ch, #flow.is-empty #fl-svg, #flow.is-empty .fl-lbs, #flow.is-empty details, #flow.is-empty .fl-k { display:none; }
@@ -1122,7 +1160,7 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .fl-lb.ag-act .fl-ok { color:var(--ref-color-green-100, #1d8a52); margin-left:4px; }
 .fl-lb.sg .vl { color:var(--muted); font-weight:400; }
 .fl-lb.two { flex-direction:column; align-items:flex-start; gap:0; line-height:15px; padding-top:3px; padding-bottom:3px; }
-.fl-lb.two .vl { margin-left:0; font-size:11px; }
+.fl-lb.two .vl { margin-left:0; font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); }
 .fl-hk { display:inline-block; width:18px; height:10px; margin:0 4px -1px 2px; border-radius:2px; background:repeating-linear-gradient(45deg, var(--ref-color-grey-60) 0 2px, var(--ref-color-grey-20) 2px 5px); }
 .fl-cta { position:absolute; transform:translateY(-50%); width:288px; height:54px; box-sizing:border-box; display:flex; align-items:center; gap:8px; padding:8px 8px 8px 12px; background:var(--white); border:1px solid var(--line); border-radius:8px; pointer-events:auto; transition:border-color .2s, box-shadow .2s; }
 .fl-cta .tx { display:flex; flex-direction:column; flex:1; min-width:0; line-height:18px; }
@@ -1146,15 +1184,15 @@ textarea.ed2 { flex:1; min-width:0; resize:none; overflow:hidden; min-height:64p
 .ap-tooltip.ap-tooltip-custom-template.fl-tip { position:fixed; white-space:nowrap; z-index:50; pointer-events:none; opacity:0; transition:opacity .12s; max-width:350px; width:fit-content;
   background-color:var(--ref-color-white, #fff); border-radius:var(--ref-border-radius-md, 8px); filter:drop-shadow(0 0 10px rgba(0,0,0,.08)); }
 .fl-tip .ap-content-container { padding:var(--ref-spacing-xxs, 8px) var(--ref-spacing-xs, 12px); }
-.fl-tip .ap-tooltip-text { display:block; color:var(--ref-color-grey-100); font-size:var(--sys-text-style-caption-size, 12px); line-height:18px; }
-.fl-tip .ap-tooltip-text b { font-weight:600; }
+.fl-tip .ap-tooltip-text { display:block; color:var(--ref-color-grey-100); font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); }
+.fl-tip .ap-tooltip-text b { font-weight:var(--sys-text-style-caption-bold-weight); }
 .fl-tip .m { color:var(--muted); }
-.flw details { margin-top:20px; }
-.flw summary { cursor:pointer; color:var(--muted); font-size:var(--sys-text-style-caption-size); }
-.flw table { width:100%; border-collapse:collapse; margin-top:8px; font-size:var(--sys-text-style-caption-size); }
-.flw th, .flw td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+.flw details { margin-top:var(--ref-spacing-sm); }
+.flw summary { cursor:pointer; color:var(--muted); font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); }
+.flw table { width:100%; border-collapse:collapse; margin-top:var(--ref-spacing-xxs); font:var(--sys-text-style-caption-weight) var(--sys-text-style-caption-size)/var(--sys-text-style-caption-line-height) var(--sans); }
+.flw th, .flw td { text-align:left; padding:var(--ref-spacing-xxxs) var(--ref-spacing-xxs); border-bottom:1px solid var(--line); }
 .flw td.n, .flw th.n { text-align:right; font-variant-numeric:tabular-nums; }
-@media (prefers-reduced-motion: reduce) { #fl-svg.intro #fl-base, #fl-svg.intro .fl-n .bar, .fl-lbs.intro .fl-lb, #fl-ov path { animation:none; } }
+@media (prefers-reduced-motion: reduce) { .fl-lbs.intro .fl-card { animation:none; } #fl-base .wave, #fl-ov .wave { display:none; } #fl-svg.intro .lane, #fl-svg.intro #fl-base, #fl-svg.intro .fl-n .bar, .fl-lbs.intro .fl-lb, #fl-ov path { animation:none; } }
 
 /* DS counter: rules of ui-components/counter (Angular, not in the CSS-UI bundle), tokens from desktop_variables.css */
 ap-counter { display:flex; align-items:center; justify-content:center; width:fit-content; border-radius:var(--comp-counter-border-radius); padding:0 2px; box-sizing:border-box; }
@@ -1173,7 +1211,7 @@ ap-counter[hidden] { display:none; }
 </head>
 <body>
 <div class="protobar"><b>Agentic Inbox · Item flow</b><div class="fl-scw" role="group" aria-label="Prototype controls" title="Prototype only: combine situations"><span class="tg">Simulate</span>
-          <label>Stage <select data-flp="stage"></select></label><label>Profiles <select data-flp="profiles"></select></label><label>Volume <select data-flp="volume"></select></label></div><span class="sp"></span><span>Fake data</span><button onclick="location.reload()">Reset</button></div>
+          <label>Stage <select data-flp="stage"></select></label><label>Profiles <select data-flp="profiles"></select></label><label>Volume <select data-flp="volume"></select></label><label>Layout <select data-flp="layout"></select></label></div><span class="sp"></span><button id="fl-dbg" hidden title="Dev only: randomize link values, add one link and drop another">Debug · shuffle flows</button><span>Fake data</span><button onclick="location.reload()">Reset</button></div>
 <div class="shell">
   <nav class="nav" id="nav"></nav>
   <nav class="snav2" id="snav" aria-label="Agentic Inbox"></nav>
@@ -2067,15 +2105,15 @@ ap-counter[hidden] { display:none; }
   const FL = { net: "All", type: "All", sel: null, hover: null };
   // Proto controls, combinable: stage × profiles connected × volume (URL: ?stage=&profiles=&volume=, old ?flow= still works)
   FL.p = (() => {
-    const q = new URLSearchParams(location.search), old = q.get("flow"), p = { stage: "week", profiles: "all", volume: "normal" };
+    const q = new URLSearchParams(location.search), old = q.get("flow"), p = { stage: "week", profiles: "all", volume: "normal", layout: "bands" };
     if (old === "one") p.profiles = "one"; else if (old === "high") p.volume = "high"; else if (old === "onboarding") p.stage = "first"; else if (old) p.stage = old;
-    for (const k of ["stage", "profiles", "volume"]) if (q.get(k)) p[k] = q.get(k);
+    for (const k of ["stage", "profiles", "volume", "layout"]) if (q.get(k)) p[k] = q.get(k);
     return p;
   })();
   // Proto states for the diagram. ch: channel id → [share of items, escalated]; as: what each agent did; todo: fixed To review (else the live queue); mode: shown modes (else the live ones)
   const FL_SC = {
     week: { label: "Typical week", d: "Live queue, Engagement in Auto, the rest in Suggest" },
-    noauto: { label: "No automation", d: "Every agent in Suggest", note: ["info", "Every agent is in Suggest. Nothing goes out until you approve it, so most items wait in To review."],
+    noauto: { label: "No automation", d: "Every agent in Suggest", note: ["info", "Every agent is in Suggest. Nothing goes out until you approve it, so most flows are suggestions waiting for you."],
       mode: { lead: "suggest", support: "suggest", partnerships: "suggest", engagement: "suggest", moderation: "suggest" },
       as: { lead: { tr: 40, rd: 60, rc: 20, mv: 30 }, support: { tr: 120, rc: 150, rd: 140, mv: 20 }, partnerships: { tr: 25, rd: 25, mv: 20 }, engagement: { tr: 310, lk: 420, rc: 120, na: 90 }, moderation: { tr: 140, hd: 150, dl: 40, na: 40 } } },
     spike: { label: "Escalation spike", d: "A bad review goes viral on Instagram", note: ["warn", "A bad review went viral on Instagram: many more items go to a person this week."], escHot: 14 },
@@ -2087,6 +2125,9 @@ ap-counter[hidden] { display:none; }
   const FL_PROF = { one: { label: "1 · Instagram", nets: ["Instagram"] }, two: { label: "2 · Instagram, Facebook", nets: ["Instagram", "Facebook"] }, all: { label: "4 · all networks", nets: ["Instagram", "Facebook", "TikTok", "LinkedIn"] } };
   const FL_VOL = { low: { label: "Low", f: .15 }, normal: { label: "Normal", f: 1 }, hot: { label: "High on Instagram only", f: 1, hot: 8 }, high: { label: "High on every profile", f: 10 } };
   if (FL.p.stage === "empty") FL.p.stage = "first"; // the inbox syncs during onboarding, so there is no empty state any more
+  const FL_LAY = { bands: { label: "Bands" }, cards: { label: "Mini cards" } };
+  if (!FL_LAY[FL.p.layout]) FL.p.layout = "bands";
+  const flCards = () => FL.p.layout === "cards";
   if (!FL_SC[FL.p.stage]) FL.p.stage = "week"; if (!FL_PROF[FL.p.profiles]) FL.p.profiles = "all"; if (!FL_VOL[FL.p.volume]) FL.p.volume = "normal";
   // First step: the sync total is unknown, so numbers grow while it runs; agents reviewed are remembered for the session
   const FL_SYNC_MAX = 8; FL.syncStep = sessionStorage.getItem("fl-synced") ? FL_SYNC_MAX : 0; // the sync runs once per session
@@ -2115,7 +2156,7 @@ ap-counter[hidden] { display:none; }
   }
   // proto controls live in the top bar, so they are filled on every page
   function flFillCtl() {
-    [["stage", FL_SC], ["profiles", FL_PROF], ["volume", FL_VOL]].forEach(([k, T]) => { const el = document.querySelector(`[data-flp="${k}"]`); el.innerHTML = Object.entries(T).map(([id, v]) => `<option value="${id}" ${FL.p[k] === id ? "selected" : ""}>${v.label}</option>`).join(""); if (T[FL.p[k]].d) el.title = T[FL.p[k]].d; });
+    [["stage", FL_SC], ["profiles", FL_PROF], ["volume", FL_VOL], ["layout", FL_LAY]].forEach(([k, T]) => { const el = document.querySelector(`[data-flp="${k}"]`); el.innerHTML = Object.entries(T).map(([id, v]) => `<option value="${id}" ${FL.p[k] === id ? "selected" : ""}>${v.label}</option>`).join(""); if (T[FL.p[k]].d) el.title = T[FL.p[k]].d; });
   }
   flFillCtl();
   const flChs = () => { const sc = flSc(); return FL_CH.filter((c) => sc.ch[c.id]).map((c) => ({ ...c, share: sc.ch[c.id][0], esc: sc.ch[c.id][1] })); };
@@ -2130,10 +2171,14 @@ ap-counter[hidden] { display:none; }
   const FL_NI = { Instagram: "instagram-official", Facebook: "facebook-official", TikTok: "tiktok-official", LinkedIn: "linkedin-official" };
   const FL_H = [{ id: "agents", label: "Your agents", c: "var(--ref-color-grey-80)" }, { id: "you", label: "Escalated to you", c: "var(--ref-color-red-100)" }];
   const FL_ST = [
-    { id: "tr", label: "To review", dm: true }, { id: "rc", label: "Replied in comments" }, { id: "rd", label: "Replied by DM", dm: true, cm: false },
+    { id: "tr", label: "Needs your call", dm: true }, { id: "rc", label: "Replied in comments" }, { id: "rd", label: "Replied by DM", dm: true, cm: false },
     { id: "mv", label: "Moved to DM" }, { id: "lk", label: "Liked", dm: true }, { id: "hd", label: "Hidden" }, { id: "dl", label: "Deleted" }, { id: "na", label: "No action", dm: true },
   ];
-  // what each agent did this week (To review comes from the live queue)
+  // DS icons for outcomes (mini cards)
+  const FL_STI = { rc: "reply", rd: "envelope", mv: "paper-plane", lk: "heart", hd: "eye-off", dl: "trash", na: "minus" };
+  // items an agent could not handle: they wait in its feed, even in Auto (critical ones are escalated instead)
+  const FL_NC = { lead: 6, support: 14, partnerships: 4, engagement: 10, moderation: 8 };
+  // what each agent did this week (suggestions waiting for approval come from the live queue)
   const FL_AS = {
     lead: { rc: 40, rd: 110, mv: 60 }, support: { rc: 210, rd: 240, mv: 40 }, partnerships: { rd: 45, mv: 35, na: 10 },
     engagement: { lk: 820, rc: 310, na: 260 }, moderation: { hd: 240, dl: 65, na: 90 },
@@ -2142,7 +2187,7 @@ ap-counter[hidden] { display:none; }
   const FL_COLS = [{ k: "c", t: "Network and channel" }, { k: "h", t: "Handled by" }, { k: "a", t: "Agent" }, { k: "s", t: "Outcome" }];
   const flItems = (k) => k === "c" ? FL_CH : k === "h" ? FL_H : k === "a" ? Object.keys(AG).map((id) => ({ id, label: AG[id].name, c: AG[id].c })) : FL_ST;
   const flItem = (nid) => { const [k, id] = nid.split(":"); return flItems(k).find((x) => x.id === id); };
-  const flFmt = (n) => n.toLocaleString("en-US"), flPct = (a, b) => b ? Math.round(a / b * 100) + "%" : "0%";
+  const flFmt = (n) => Math.round(n).toLocaleString("en-US"), flPct = (a, b) => b ? Math.round(a / b * 100) + "%" : "0%";
   let flCache = null;
   function flPaths() {
     const sc = flSc(), CH = flChs();
@@ -2151,7 +2196,19 @@ ap-counter[hidden] { display:none; }
     if (flCache && flCache.key === key) return flCache.paths;
     const gf = sc.grow ? (FL.syncStep + 2) / (FL_SYNC_MAX + 2) : 1, grow = (o) => gf === 1 ? o : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.max(1, Math.round(v * gf))]));
     const vs = (o) => sc.vf === 1 ? o : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v ? Math.max(1, Math.round(v * sc.vf)) : 0]));
-    const AS = Object.fromEntries(Object.keys(AG).map((k) => [k, vs({ ...grow((sc.as || FL_AS)[k]), ...(todo[k] ? { tr: todo[k] } : {}) })]));
+    // outside First step: suggestions waiting for approval go to the outcome they suggest (hatched), "tr" = what the agent could not handle
+    const SG = {}, AS = Object.fromEntries(Object.keys(AG).map((k) => {
+      const src = { ...(sc.as || FL_AS)[k] };
+      if (sc.stopAt) return [k, vs(grow(src))];
+      const n = src.tr ?? todo[k] ?? 0; delete src.tr;
+      const base = vs(src), ks = Object.keys(base), bt = ks.reduce((t, x) => t + base[x], 0), sv = vs({ n }).n || 0;
+      const raw = ks.map((x) => bt ? sv * base[x] / bt : 0), fl = raw.map(Math.floor);
+      raw.map((v, i) => [v - fl[i], i]).sort((a, b) => b[0] - a[0]).slice(0, sv - fl.reduce((t, v) => t + v, 0)).forEach(([, i]) => fl[i]++);
+      SG[k] = Object.fromEntries(ks.map((x, i) => [x, fl[i]]));
+      const out = Object.fromEntries(ks.map((x, i) => [x, base[x] + fl[i]]));
+      if (FL_NC[k]) out.tr = vs({ n: FL_NC[k] }).n;
+      return [k, out];
+    }));
     if (sc.stopAt) for (const k in FL.extra) for (const st in FL.extra[k]) if (AS[k]) AS[k][st] = (AS[k][st] || 0) + FL.extra[k][st];
     const cells = []; for (const a in AS) for (const st of FL_ST) if (AS[a][st.id]) cells.push([a, st.id]);
     const colT = cells.map(([a, s]) => AS[a][s]), tot = colT.reduce((x, y) => x + y, 0);
@@ -2175,9 +2232,10 @@ ap-counter[hidden] { display:none; }
       ints[i].forEach((v, j) => { if (v > 0) paths.push({ c: c.id, h: "agents", a: cells[j][0], s: cells[j][1], v }); });
       if (c.esc) paths.push({ c: c.id, h: "you", a: null, s: null, v: c.esc });
     });
-    flCache = { key, paths, AS };
+    flCache = { key, paths, AS, SG };
     return paths;
   }
+  const flChainIds = (p) => flCards() ? ["c:" + p.c, p.h === "you" ? "h:you" : "a:" + p.a, p.s ? "s:" + p.s : null].filter(Boolean) : FL_COLS.filter((c) => p[c.k]).map((c) => c.k + ":" + p[c.k]);
   const flHas = (p, nid) => { const [k, id] = nid.split(":"); return p[k] === id; };
   const FL_H_PX = 480, FL_NW = 12;
   const FL_NETC = { Instagram: "#E1306C", Facebook: "#1877F2", TikTok: "#14B8C4", LinkedIn: "#0A66C2" };
@@ -2185,7 +2243,9 @@ ap-counter[hidden] { display:none; }
   const flXs = () => flSc().stopAt ? [0, .23, .45, .77] : FL_XS; // First step: room for the Review button on agent labels
   // First step: an agent in Suggest has already picked an outcome for each item; it stays "suggested" (striped) until reviewed
   const flAS = () => (flCache && flCache.AS) || {};
-  const flSgF = (k, st) => { if (!k || !st || !flSc().stopAt || flMode(k) === "auto") return 0; const t = flAS()[k]?.[st] || 0; return t ? Math.max(0, t - (FL.rev[k]?.[st] || 0)) / t : 0; };
+  const flSgF = (k, st) => { if (!k || !st) return 0;
+    if (!flSc().stopAt) { const t = flAS()[k]?.[st] || 0, g = (flCache && flCache.SG && flCache.SG[k]?.[st]) || 0; return t ? Math.min(1, g / t) : 0; }
+    if (flMode(k) === "auto") return 0; const t = flAS()[k]?.[st] || 0; return t ? Math.max(0, t - (FL.rev[k]?.[st] || 0)) / t : 0; };
   const flPend = (k) => { if (!flSc().stopAt || flMode(k) === "auto") return 0; const a = flAS()[k] || {}; return Object.keys(a).reduce((t, st) => t + Math.max(0, a[st] - (FL.rev[k]?.[st] || 0)), 0); };
   const flSgN = (links) => Math.round(links.reduce((t, l) => t + l.v * flSgF(l.s.it.id, l.t.it.id), 0));
   const flHatch = () => Object.keys(AG).map((k) => `<pattern id="flh-${k}" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" style="fill:${AG[k].c}" opacity=".14"/><rect width="2.5" height="7" style="fill:${AG[k].c}" opacity=".5"/></pattern>`).join("");
@@ -2203,7 +2263,8 @@ ap-counter[hidden] { display:none; }
     const byCol = FL_COLS.map((c) => flItems(c.k).map((x) => nodes.get(c.k + ":" + x.id)).filter(Boolean));
     // every node keeps a slot tall enough for its label, so tiny channels next to a huge one stay readable
     const pad = 14, MS = flSc().stopAt ? 22 : 12, slot = (n, k) => Math.max(MS, n.v * k), used = (c, k) => c.reduce((s, n) => s + slot(n, k), 0) + pad * (c.length - 1);
-    let k = Math.min(...byCol.filter((c) => c.length).map((c) => (FL_H_PX - pad * (c.length - 1)) / c.reduce((s, n) => s + n.v, 0)));
+    let k = Math.min(...byCol.filter((c) => c.length).map((c) => (FL_H_PX - pad * (c.length - 1)) / Math.max(1e-6, c.reduce((s, n) => s + n.v, 0))));
+    if (!isFinite(k)) k = 0;
     for (let it = 0; it < 60 && byCol.some((c) => c.length && used(c, k) > FL_H_PX + .5); it++) k *= .96;
     byCol.forEach((col, ci) => {
       const x = flXs()[ci] * (W - FL_NW);
@@ -2217,6 +2278,59 @@ ap-counter[hidden] { display:none; }
       y = n.y; n.in.sort((a, b) => a.s.y - b.s.y).forEach((l) => { l.y1 = y; y += l.w; });
     }
     return { nodes, links, k, W };
+  }
+  // mini cards: fixed-size cards in 3 columns, flows leave and enter at the card edges
+  const FL_CW = 212, FL_CRH = 60, FL_CG = 8; // one card height for every stage: name (body bold) + a DS Review button (36px)
+  const flBandC = (l, w) => { const x0 = l.s.x + l.s.w, x1 = l.t.x, xm = (x0 + x1) / 2, a = l.y0, b = l.y1; return `M${x0},${a} C${xm},${a} ${xm},${b} ${x1},${b} L${x1},${b + w} C${xm},${b + w} ${xm},${a + w} ${x0},${a + w} Z`; };
+  function flLayoutCards(paths, W) {
+    const CRH = FL_CRH;
+    const nodes = new Map(), links = new Map(), ciOf = (id) => id[0] === "c" ? 0 : id[0] === "s" ? 2 : 1;
+    for (const p of paths) {
+      const ids = flChainIds(p);
+      ids.forEach((id, i) => {
+        if (!nodes.has(id)) nodes.set(id, { id, ci: ciOf(id), k: id.split(":")[0], it: flItem(id), v: 0, out: [], in: [] });
+        nodes.get(id).v += p.v;
+        if (ids[i + 1]) { const lid = id + ">" + ids[i + 1]; if (!links.has(lid)) links.set(lid, { id: lid, src: id, tgt: ids[i + 1], v: 0 }); links.get(lid).v += p.v; }
+      });
+    }
+    const order = [FL_CH.map((c) => "c:" + c.id), [...Object.keys(AG).map((k) => "a:" + k), "h:you"], FL_ST.map((x) => "s:" + x.id)];
+    const cols = order.map((o) => o.map((id) => nodes.get(id)).filter(Boolean));
+    const CW = Math.min(FL_CW, Math.floor((W - 160) / 3)), H = Math.max(360, Math.max(...cols.map((c) => c.length)) * (CRH + FL_CG) - FL_CG);
+    cols.forEach((col, ci) => {
+      const x = ci === 0 ? 0 : ci === 1 ? (W - CW) / 2 : W - CW;
+      let y = (H - (col.length * (CRH + FL_CG) - FL_CG)) / 2;
+      col.forEach((n) => { n.x = x; n.y = y; n.w = CW; n.h = CRH; y += CRH + FL_CG; });
+    });
+    let m = 0; for (const n of nodes.values()) m = Math.max(m, n.v);
+    const k = m ? (CRH - 20) / m : 0;
+    let i = 0;
+    for (const l of links.values()) { l.n = i++; l.s = nodes.get(l.src); l.t = nodes.get(l.tgt); l.w = Math.max(1.2, l.v * k); l.s.out.push(l); l.t.in.push(l); }
+    for (const n of nodes.values()) {
+      const so = n.out.reduce((t, l) => t + l.w, 0), si = n.in.reduce((t, l) => t + l.w, 0);
+      let y = n.y + (CRH - so) / 2; n.out.sort((a, b) => a.t.y - b.t.y).forEach((l) => { l.y0 = y; y += l.w; });
+      y = n.y + (CRH - si) / 2; n.in.sort((a, b) => a.s.y - b.s.y).forEach((l) => { l.y1 = y; y += l.w; });
+    }
+    return { nodes, links, k, W, H, CW, cards: true, band: flBandC };
+  }
+  function flCardHTML(n, tot) {
+    const st = flSc().stopAt, pct = tot ? Math.round(n.v / tot * 100) : 0;
+    let ic = "", col = "var(--ref-color-grey-60, #8b929b)", sub = "", cta = "";
+    if (n.k === "c") { ic = `<i class="ap-icon-${FL_NI[n.it.network]}" style="color:${FL_NETC[n.it.network]}" aria-hidden="true"></i>`; col = FL_NETC[n.it.network]; }
+    else if (n.k === "a") { ic = agG(n.it.id); col = n.it.c; if (st) { const pd = flPend(n.it.id); sub = pd ? "to review" : "reviewed"; } }
+    else if (n.k === "h") { ic = `<i class="ap-icon-flag" style="color:var(--ref-color-red-100)" aria-hidden="true"></i>`; col = "var(--ref-color-red-100)"; }
+    else {
+      ic = n.it.id === "tr" ? `<i class="ap-icon-feature-inbox" style="color:var(--ref-color-electric-blue-100)" aria-hidden="true"></i>` : `<i class="ap-icon-${FL_STI[n.it.id]}" style="color:var(--ref-color-grey-80)" aria-hidden="true"></i>`;
+      if (st) {
+        // the end of the flow carries the call to action: review what agents suggest for this outcome
+        const sg = flSgN(n.in), dn = Math.round(n.v) - sg, top = n.in.filter((l) => l.s.k === "a").sort((a, b) => b.v * flSgF(b.s.it.id, n.it.id) - a.v * flSgF(a.s.it.id, n.it.id))[0];
+        sub = dn ? `${flFmt(dn)} done` : ""; // the Review counter carries the suggested count; once all is done the card reads like a normal one
+        cta = sg && top ? `<button class="ap-button stroked grey small fl-rv" data-nav="agent:${top.s.it.id}" data-flrevs="${n.it.id}" aria-label="Review ${sg} suggested ${n.it.label}">Review<ap-counter class="grey normal bg" role="marquee">${flFmt(sg)}</ap-counter></button>` : `<i class="ap-icon-rounded-check fl-ok" aria-label="Done"></i>`;
+      }
+    }
+    return `<div class="fl-card k-${n.k}" data-fl-node="${n.id}" data-fl-lb="${n.id}" ${n.k === "a" && st ? `data-vl="${flFmt(flPend(n.it.id) || n.v)}"` : ""} tabindex="0" role="button" style="left:${n.x}px;top:${n.y}px;width:${n.w}px;height:${n.h}px;--ci:${n.ci}">
+      <span class="fc-ic">${ic}</span><div class="fc-bd"><div class="fc-t"><b class="nm">${n.it.label}</b>${cta && !cta.startsWith("<button") ? cta : ""}</div>
+      ${cta.startsWith("<button") ? `<div class="fc-x">${cta}${sub ? `<span class="fc-sb">${sub}</span>` : ""}</div>`
+        : `<div class="fc-m"><span class="vl">${n.k === "a" && st ? flFmt(flPend(n.it.id) || n.v) : flFmt(n.v)}</span>&nbsp;${n.k === "a" && sub ? sub : "items"}<span class="fc-sep">·</span><span class="fl-pc">${pct}% of all</span></div>`}</div></div>`;
   }
   const flBand = (l, w) => { const x0 = l.s.x + FL_NW, x1 = l.t.x, xm = (x0 + x1) / 2, a = l.y0, b = l.y1; return `M${x0},${a} C${xm},${a} ${xm},${b} ${x1},${b} L${x1},${b + w} C${xm},${b + w} ${xm},${a + w} ${x0},${a + w} Z`; };
   const flNodeC = (n) => n.k === "c" ? "var(--ref-color-grey-80)" : n.k === "a" ? n.it.c : n.k === "h" ? (n.it.id === "you" ? "var(--ref-color-red-100)" : "var(--ref-color-grey-100)") : n.it.id === "tr" ? "var(--ref-color-electric-blue-100)" : "var(--ref-color-grey-60, #8b929b)";
@@ -2233,7 +2347,94 @@ ap-counter[hidden] { display:none; }
     if (st && nd.k === "a") return h + `${flFmt(nd.v)} items sorted here <span class="m">· ${flPct(nd.v, ct)} of items sorted to agents</span>`;
     return h + `${flFmt(nd.v)} items <span class="m">· ${flPct(nd.v, ct)} of ${nd.ci < 2 ? "all items" : "items handled by agents"}</span>`;
   }
-  function flAll() { return flPaths().filter((p) => { const c = FL_CH.find((x) => x.id === p.c); return (FL.net === "All" || c.network === FL.net) && (FL.type === "All" || c.type === FL.type); }); }
+  // targets: what the data says (plus the dev-only debug shuffle), for the current filter
+  function flAllT() {
+    let P = flPaths();
+    if (FL.dbg) P = P.filter((p) => flPk(p) !== FL.dbg.drop).map((p) => ({ ...p, v: Math.max(1, Math.round(p.v * (FL.dbg.m[flPk(p)] || 1))) })).concat(FL.dbg.add);
+    return P.filter((p) => { const c = FL_CH.find((x) => x.id === p.c); return (FL.net === "All" || c.network === FL.net) && (FL.type === "All" || c.type === FL.type); });
+  }
+  // shown: every link eases toward its target (frame-rate independent), so values never jump
+  const FL_RM = matchMedia("(prefers-reduced-motion: reduce)");
+  const flPk = (p) => `${p.c}|${p.h}|${p.a || ""}|${p.s || ""}`;
+  FL.tw = new Map(); let flRaf = 0, flLast = 0;
+  function flTween(T, snap) {
+    snap = snap || FL_RM.matches;
+    const seen = new Set();
+    for (const p of T) { const k = flPk(p); seen.add(k); const e = FL.tw.get(k); if (e) { e.t = p.v; e.p = p; } else FL.tw.set(k, { s: snap ? p.v : 0, t: p.v, p }); }
+    for (const [k, e] of FL.tw) if (!seen.has(k)) e.t = 0;
+    let moving = false; const out = [];
+    for (const [k, e] of FL.tw) {
+      if (snap) e.s = e.t;
+      if (e.t === 0 && e.s < .01) { FL.tw.delete(k); continue; }
+      if (Math.abs(e.t - e.s) >= .01) moving = true;
+      out.push({ ...e.p, v: e.s });
+    }
+    if (moving && !flRaf) { flLast = performance.now(); flRaf = requestAnimationFrame(flLoop); }
+    return out;
+  }
+  function flAll() { return flTween(flAllT()); }
+  function flLoop(now) {
+    const dt = Math.min(64, now - flLast), k = 1 - Math.exp(-dt / 180); flLast = now;
+    let moving = false;
+    for (const e of FL.tw.values()) { e.s += (e.t - e.s) * k; if (Math.abs(e.t - e.s) < .01) e.s = e.t; else moving = true; }
+    if (moving && document.getElementById("fl-svg") && S.page === "overview") { flFrame(); flRaf = requestAnimationFrame(flLoop); }
+    else { flRaf = 0; if (document.getElementById("fl-svg")) flFull(false); }
+  }
+  // one lane = the band(s) of a link + their wave copies; a link split done / suggested has two bands
+  function flParts(l, st) {
+    const f = l.s.k === "a" ? flSgF(l.s.it.id, l.t.it.id) : 0;
+    const B = (FLL && FLL.band) || flBand;
+    if (f <= 0 || f >= 1) return [{ d: B(l, l.w), fill: flLinkC(l) }];
+    const wd = l.w * (1 - f), sl = { ...l, y0: l.y0 + wd, y1: l.y1 + wd };
+    return [{ d: B(l, wd), fill: l.s.it.c }, { d: B(sl, l.w - wd), fill: `url(#flh-${l.s.it.id})` }];
+  }
+  const flWaveFill = (f) => f === FL_SOFT ? "var(--ref-color-grey-60, #8b929b)" : f;
+  const flPartCls = (f) => f === FL_SOFT ? " soft" : f.startsWith("url(") ? " hatch" : "";
+  function flLane(l, st) {
+    const ps = flParts(l, st);
+    return `<g class="lane" data-lane="${l.id}">${ps.map((p) => `<path class="fl-l${flPartCls(p.fill)}" data-fl-link="${l.id}" d="${p.d}" style="fill:${p.fill}"/>`).join("")}${FL_RM.matches ? "" : ps.map((p) => `<path class="wave" d="${p.d}" mask="url(#wave)" style="fill:${flWaveFill(p.fill)}"/>`).join("")}</g>`;
+  }
+  // streaming (sync running, or ?streaming): the wave crosses faster
+  const flStreaming = () => new URLSearchParams(location.search).has("streaming") || (flSc().grow && FL.syncStep < FL_SYNC_MAX);
+  function flWaveDefs(W, H = FL_H_PX) {
+    const defs = document.getElementById("fl-defs"); if (!defs) return;
+    if (FL_RM.matches) { defs.innerHTML = ""; delete defs.dataset.k; return; }
+    const dur = flStreaming() ? 2 : 3.8, key = W + "|" + H + "|" + dur;
+    if (defs.dataset.k === key) return; // keep the SMIL timeline running between redraws
+    defs.dataset.k = key;
+    defs.innerHTML = `<linearGradient id="fl-wg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <mask id="wave" maskUnits="userSpaceOnUse" x="-400" y="-40" width="${W + 800}" height="${H + 80}">${[0, 1].map((i) => `<rect x="-300" y="-40" width="300" height="${H + 80}" fill="url(#fl-wg)"><animate attributeName="x" from="-300" to="${W}" dur="${dur}s" begin="${i ? -dur / 2 : 0}s" repeatCount="indefinite"/></rect>`).join("")}</mask>`;
+  }
+  // one animation frame: relayout from the shown values and move what is already in the DOM (no rebuild)
+  function flFrame() {
+    if (!FLL) return;
+    const W = FLL.W, paths = flAll(); if (!paths.length) return;
+    const L2 = flCards() ? flLayoutCards(paths, W) : flLayout(paths, W), st = flSc().stopAt, lanes = document.querySelectorAll("#fl-base .lane");
+    if (lanes.length !== L2.links.size || [...lanes].some((g) => !L2.links.has(g.dataset.lane)) || document.querySelectorAll(L2.cards ? ".fl-card" : "#fl-nodes .fl-n").length !== L2.nodes.size || (L2.H || FL_H_PX) !== (FLL.H || FL_H_PX)) { flFull(false); return; }
+    FLL = L2;
+    lanes.forEach((g) => {
+      const l = L2.links.get(g.dataset.lane), ps = flParts(l, st), base = g.querySelectorAll(".fl-l"), wv = g.querySelectorAll(".wave");
+      if (base.length !== ps.length) { g.outerHTML = flLane(l, st); return; }
+      ps.forEach((p, i) => { base[i].setAttribute("d", p.d); if (wv[i]) wv[i].setAttribute("d", p.d); });
+    });
+    const totC = paths.reduce((t, p) => t + p.v, 0);
+    if (L2.cards) L2.nodes.forEach((n) => {
+      const c = document.querySelector(`.fl-card[data-fl-node="${n.id}"]`); if (!c) return;
+      const pct = totC ? Math.round(n.v / totC * 100) : 0;
+      const pc = c.querySelector(".fl-pc"); if (pc) pc.textContent = pct + "% of all";
+      const vl = c.querySelector(".vl"); if (vl && !FL.hover && !FL.sel && !(n.k === "a" && flSc().stopAt)) vl.textContent = flFmt(n.v);
+    });
+    else L2.nodes.forEach((n) => {
+      const g = document.querySelector(`[data-fl-node="${n.id}"]`); if (!g) return;
+      const [hit, bar] = g.querySelectorAll("rect");
+      hit.setAttribute("y", n.y - 5); hit.setAttribute("height", n.h + 10); bar.setAttribute("y", n.y); bar.setAttribute("height", n.h); bar.setAttribute("rx", Math.min(4, n.h / 2));
+      const lb = document.querySelector(`[data-fl-lb="${n.id}"]`); if (!lb) return;
+      lb.style.top = n.y + n.h / 2 + "px";
+      const vl = lb.querySelector(".vl"); if (vl && !lb.classList.contains("two") && !FL.hover && !FL.sel) vl.textContent = flFmt(n.v);
+    });
+    flKpis(paths);
+    if (FL.hover || FL.sel) flFocus();
+  }
   function flLabel(n) {
     const last = n.ci === FL_COLS.length - 1, x = last ? n.x - 8 : n.x + FL_NW + 8;
     let ico = "", cls = "";
@@ -2265,9 +2466,9 @@ ap-counter[hidden] { display:none; }
         <div class="flw-f"><div class="chips" role="group" aria-label="Network" id="fl-net"></div><div class="chips" role="group" aria-label="Type" id="fl-type"></div></div>
         <div class="fl-k" id="fl-k"></div>
         <div class="flw-g"><div class="fl-cw"><div id="fl-empty"></div><div class="flw-ch" id="fl-ch"></div>
-          <svg id="fl-svg" role="img" aria-label="Where items go, from channel to outcome"><g id="fl-base"></g><g id="fl-ov"></g><g id="fl-nodes"></g></svg>
+          <svg id="fl-svg" role="img" aria-label="Where items go, from channel to outcome"><defs id="fl-defs"></defs><g id="fl-base"></g><g id="fl-ov"></g><g id="fl-nodes"></g></svg>
           <div class="fl-lbs" id="fl-lbs"></div>
-          <details><summary>Show as table</summary><table id="fl-tb"></table></details></div>
+</div>
         <aside class="fl-p" id="fl-p" aria-live="polite"></aside></div>`;
       box.dataset.ready = "1";
       intro = prev !== "overview";
@@ -2286,43 +2487,39 @@ ap-counter[hidden] { display:none; }
       : flSc().note;
     document.getElementById("fl-note").innerHTML = nt ? `<div class="fl-note ${nt[0]}"><i class="ap-icon-${nt[0] === "warn" ? "warning" : "info"}" aria-hidden="true"></i><span>${nt[1]}</span></div>` : "";
     document.getElementById("fl-type").innerHTML = `<span>Type</span>` + ["All", "Comments", "DMs"].map((v) => chip("type", v, FL.type === v)).join("");
-    const svg = document.getElementById("fl-svg"), W = svg.clientWidth || 900, paths = flAll();
+    const svg = document.getElementById("fl-svg"), W = svg.clientWidth || 900;
+    if (intro) flTween(flAllT(), true); // first view: draw the bands, no growing from zero
+    const paths = flAll();
     const empty = !paths.length;
     document.getElementById("flow").classList.toggle("is-empty", empty);
     if (empty) {
       document.getElementById("fl-empty").innerHTML = `<div class="fl-e"><span class="fl-ei"><i class="ap-icon-feature-inbox" aria-hidden="true"></i></span><b>No new items since your agents started</b><span>Your agents read every new comment and DM on ${flChs().map((c) => c.network).filter((v, i, a) => a.indexOf(v) === i).join(" and ")}. This diagram shows where they go as soon as the first ones come in.</span></div>`;
       FLL = { nodes: new Map(), links: new Map(), k: 0, W };
-      ["fl-base", "fl-ov", "fl-nodes", "fl-lbs", "fl-tb"].forEach((id) => { document.getElementById(id).innerHTML = ""; });
+      ["fl-base", "fl-ov", "fl-nodes", "fl-lbs"].forEach((id) => { document.getElementById(id).innerHTML = ""; });
       document.getElementById("fl-k").innerHTML = "";
       flPanel(paths);
       return;
     }
-    FLL = flLayout(paths, W);
-    svg.setAttribute("viewBox", `0 0 ${W} ${FL_H_PX}`); svg.setAttribute("height", FL_H_PX);
-    // key figures for the current filter
-    const tot = paths.reduce((s, p) => s + p.v, 0), ag = paths.filter((p) => p.h === "agents").reduce((s, p) => s + p.v, 0), tr = paths.filter((p) => p.s === "tr").reduce((s, p) => s + p.v, 0);
-    const st = flSc().stopAt, trN = st ? Math.round(flAll().reduce((t, p) => t + p.v * flSgF(p.a, p.s), 0)) : tr;
-    document.getElementById("fl-k").innerHTML = `<div><span>${st ? "Items synced so far" : "Items this week"}</span><b>${flFmt(tot)}${st && syncing ? `<small>and counting</small>` : ""}</b></div>
-      <div><span><i style="background:var(--ref-color-grey-100)"></i>${st ? "Sorted to an agent" : "Handled by your agents"}</span><b>${flPct(ag, tot)}<small>${flFmt(ag)}</small></b></div>
-      <div><span><i style="background:var(--ref-color-electric-blue-100)"></i>${st ? "Suggestions to review" : "Waiting for your review"}</span><b>${flFmt(trN)}</b></div>
-      <div><span><i style="background:var(--ref-color-red-100)"></i>Escalated to you</span><b>${flFmt(tot - ag)}</b></div>`;
-    document.getElementById("fl-ch").innerHTML = FL_COLS.map((c, ci) => ci === FL_COLS.length - 1 ? (st ? `<span style="left:${flXs()[ci] * (W - FL_NW)}px">Suggested outcome</span>` : `<span style="right:0">${c.t}</span>`) : `<span style="left:${flXs()[ci] * (W - FL_NW)}px">${c.t}</span>`).join("");
+    FLL = flCards() ? flLayoutCards(paths, W) : flLayout(paths, W);
+    const H = FLL.H || FL_H_PX;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("height", H);
+    document.getElementById("fl-lbs").style.height = H + "px"; document.getElementById("fl-lbs").classList.toggle("cards", !!FLL.cards);
+    flKpis(paths);
+    const st = flSc().stopAt;
+    flWaveDefs(W, H);
+    document.getElementById("fl-ch").innerHTML = FLL.cards ? ["Network and channel", "Handled by", st ? "Suggested outcome" : "Outcome"].map((t, ci) => `<span style="left:${ci === 0 ? 0 : ci === 1 ? (W - FLL.CW) / 2 : W - FLL.CW}px">${t}</span>`).join("") : FL_COLS.map((c, ci) => ci === FL_COLS.length - 1 ? (st ? `<span style="left:${flXs()[ci] * (W - FL_NW)}px">Suggested outcome</span>` : `<span style="right:0">${c.t}</span>`) : `<span style="left:${flXs()[ci] * (W - FL_NW)}px">${c.t}</span>`).join("");
     const L = [...FLL.links.values()];
     document.getElementById("fl-cls")?.remove();
-    document.getElementById("fl-base").innerHTML = `<defs>${flHatch()}</defs>` + L.map((l) => {
-      const f = st && l.s.k === "a" ? flSgF(l.s.it.id, l.t.it.id) : 0;
-      if (f <= 0 || f >= 1) return `<path class="fl-l" data-fl-link="${l.id}" d="${flBand(l, l.w)}" style="fill:${flLinkC(l)}"/>`;
-      const wd = l.w * (1 - f), sl = { ...l, y0: l.y0 + wd, y1: l.y1 + wd };
-      return `<path class="fl-l" data-fl-link="${l.id}" d="${flBand(l, wd)}" style="fill:${l.s.it.c}"/><path class="fl-l" data-fl-link="${l.id}" d="${flBand(sl, l.w - wd)}" style="fill:url(#flh-${l.s.it.id})"/>`;
-    }).join("");
-    document.getElementById("fl-nodes").innerHTML = [...FLL.nodes.values()].map((n) => {
+    document.getElementById("fl-base").innerHTML = `<defs>${flHatch()}</defs>` + L.map((l) => flLane(l, st)).join("");
+    document.getElementById("fl-nodes").innerHTML = FLL.cards ? "" : [...FLL.nodes.values()].map((n) => {
       const last = n.ci === FL_COLS.length - 1;
       return `<g class="fl-n" data-fl-node="${n.id}" tabindex="0" role="button" aria-label="${n.it.label}, ${flFmt(n.v)} items" style="--ci:${n.ci}">
         <rect x="${last ? n.x - 200 : n.x}" y="${n.y - 5}" width="${200 + FL_NW}" height="${n.h + 10}" fill="transparent"/>
         <rect class="bar" x="${n.x}" y="${n.y}" width="${FL_NW}" height="${n.h}" rx="${Math.min(4, n.h / 2)}" style="fill:${flNodeC(n)}"/></g>`;
     }).join("");
     const lbs = document.getElementById("fl-lbs");
-    lbs.innerHTML = [...FLL.nodes.values()].map(flLabel).join("");
+    const totC = paths.reduce((t, p) => t + p.v, 0);
+    lbs.innerHTML = FLL.cards ? [...FLL.nodes.values()].map((n) => flCardHTML(n, totC)).join("") : [...FLL.nodes.values()].map(flLabel).join("");
     if (st) { // First step: nav counters show the same suggestions as the diagram
       let all = 0;
       FLL.nodes.forEach((n) => { if (n.k !== "a") return; const pd = flPend(n.it.id); all += pd; const b = document.querySelector(`.snav2 [data-nav="agent:${n.it.id}"]`), c = b?.querySelector("ap-counter"); if (c) { c.textContent = flFmt(pd); c.hidden = !pd; } });
@@ -2331,8 +2528,16 @@ ap-counter[hidden] { display:none; }
       if (ec && esc) ec.textContent = flFmt(esc.v);
     }
     if (intro) { svg.classList.add("intro"); lbs.classList.add("intro"); clearTimeout(flFull.t); flFull.t = setTimeout(() => { svg.classList.remove("intro"); lbs.classList.remove("intro"); }, 1600); }
-    document.getElementById("fl-tb").innerHTML = `<thead><tr><th>From</th><th>To</th><th class="n">Items</th><th class="n">Share of “from”</th></tr></thead><tbody>${L.map((l) => `<tr><td>${l.s.it.label}</td><td>${l.t.it.label}</td><td class="n">${flFmt(l.v)}</td><td class="n">${flPct(l.v, l.s.v)}</td></tr>`).join("")}</tbody>`;
     flFocus();
+  }
+  function flKpis(paths) {
+    // key figures for the current filter
+    const tot = paths.reduce((s, p) => s + p.v, 0), ag = paths.filter((p) => p.h === "agents").reduce((s, p) => s + p.v, 0), tr = paths.filter((p) => p.s === "tr").reduce((s, p) => s + p.v, 0);
+    const st = flSc().stopAt, syncing = flSc().grow && FL.syncStep < FL_SYNC_MAX, trN = Math.round(paths.reduce((t, p) => t + p.v * flSgF(p.a, p.s), 0)) + tr;
+    document.getElementById("fl-k").innerHTML = `<div><span>${st ? "Items synced so far" : "Items this week"}</span><b>${flFmt(tot)}${st && syncing ? `<small>and counting</small>` : ""}</b></div>
+      <div><span><i style="background:var(--ref-color-grey-100)"></i>${st ? "Sorted to an agent" : "Handled by your agents"}</span><b>${flPct(ag, tot)}<small>${flFmt(ag)}</small></b></div>
+      <div><span><i style="background:var(--ref-color-electric-blue-100)"></i>${st ? "Suggestions to review" : "Waiting for your review"}</span><b>${flFmt(trN)}</b></div>
+      <div><span><i style="background:var(--ref-color-red-100)"></i>Escalated to you</span><b>${flFmt(tot - ag)}</b></div>`;
   }
   // hover and selection only touch the overlay, the dimming and the labels: no relayout, so transitions run
   function flFocus() {
@@ -2343,18 +2548,18 @@ ap-counter[hidden] { display:none; }
     let ov = "";
     if (focus) {
       const sub = new Map();
-      for (const p of fp) FL_COLS.forEach((c, ci) => { const nx = FL_COLS[ci + 1]; if (!nx || !p[c.k] || !p[nx.k]) return; const id = c.k + ":" + p[c.k] + ">" + nx.k + ":" + p[nx.k]; sub.set(id, (sub.get(id) || 0) + p.v); });
-      for (const [id, v] of sub) { const l = FLL.links.get(id); const c = flLinkC(l); ov += `<path d="${flBand(l, v * FLL.k)}" style="fill:${c === FL_SOFT ? "var(--ref-color-grey-60, #8b929b)" : c}"/>`; }
+      for (const p of fp) { const ids = flChainIds(p); ids.forEach((a, i) => { if (!ids[i + 1]) return; const id = a + ">" + ids[i + 1]; sub.set(id, (sub.get(id) || 0) + p.v); }); }
+      for (const [id, v] of sub) { const l = FLL.links.get(id); if (!l) continue; const c = flLinkC(l); const d = (FLL.band || flBand)(l, FLL.cards ? Math.max(1.2, v * FLL.k) : v * FLL.k), cc = c === FL_SOFT ? "var(--ref-color-grey-60, #8b929b)" : c; ov += `<path class="ovb" d="${d}" style="fill:${cc}"/>${FL_RM.matches ? "" : `<path class="wave" d="${d}" mask="url(#wave)" style="fill:${cc}"/>`}`; }
     }
     document.getElementById("fl-ov").innerHTML = ov;
-    const touched = focus ? new Set(fp.flatMap((p) => FL_COLS.filter((c) => p[c.k]).map((c) => c.k + ":" + p[c.k]))) : null, fs = focus ? focus.split("|") : [];
+    const touched = focus ? new Set(fp.flatMap(flChainIds)) : null, fs = focus ? focus.split("|") : [];
     for (const n of FLL.nodes.values()) {
       const dim = !!focus && !touched.has(n.id);
       document.querySelector(`[data-fl-node="${n.id}"]`)?.classList.toggle("dim", dim);
       const lb = document.querySelector(`[data-fl-lb="${n.id}"]`); if (!lb) continue;
       lb.classList.toggle("dim", dim); lb.classList.toggle("sel", FL.sel === n.id);
       const fv = focus && !dim && !fs.includes(n.id) ? fp.filter((p) => flHas(p, n.id)).reduce((s, p) => s + p.v, 0) : null;
-      lb.querySelector(".vl").innerHTML = fv !== null ? `<b>${flFmt(fv)}</b> / ${flFmt(n.v)}` : (lb.dataset.vl || flFmt(n.v));
+      const vl = lb.querySelector(".vl"); if (vl) vl.innerHTML = fv !== null ? `<b>${flFmt(fv)}</b> / ${flFmt(n.v)}` : (lb.dataset.vl || flFmt(n.v));
     }
     flPanel(paths);
   }
@@ -2385,15 +2590,19 @@ ap-counter[hidden] { display:none; }
     if (sel) {
       const ico = sk === "a" ? agG(sid) : sk === "c" ? `<i class="ap-icon-${FL_NI[flItem(sel).network]}" style="color:${FL_NETC[flItem(sel).network]}"></i>` : sk === "h" && sid === "you" ? `<i class="ap-icon-flag" style="color:var(--ref-color-red-100)"></i>` : "";
       const acts = [];
-      if (sk === "a") acts.push(`<button class="ap-button stroked grey small" data-nav="agent:${sid}">Open ${AG[sid].name}<i class="ap-icon-arrow-right"></i></button>`);
-      if (sk === "h" && sid === "you") acts.push(`<button class="ap-button stroked grey small" data-nav="esc">Open escalations<i class="ap-icon-arrow-right"></i></button>`);
+      if (sk === "a") acts.push(`<button class="ap-button primary blue small" data-nav="agent:${sid}">Open ${AG[sid].name} feed<i class="ap-icon-arrow-right"></i></button>`);
+      if (sk === "h" && sid === "you") acts.push(`<button class="ap-button primary blue small" data-nav="esc">Open escalations<i class="ap-icon-arrow-right"></i></button>`);
       acts.push(`<button class="ap-button ghost grey small" data-flclear="1">Clear selection</button>`);
-      h += `<div><h3>${ico}${flItem(sel).label}</h3><div class="kpi">${flFmt(tot)}<small>items · ${flPct(tot, all)} of this week</small></div><div class="acts">${acts.join("")}</div></div>`;
+      // same figures as the diagram cards: items through the selection, out of the node total, share of all items
+      const node = FLL.nodes.get(sel), part = (g) => g.sort((x, y) => y.v - x.v).map(({ x, v }) => `<span class="fl-psi">${x.label}<b>${flFmt(v)}</b></span>`).join("");
+      const secs = [["c", "Channels"], ["a", "Agents"], ["s", "Outcomes"]].filter(([k]) => k !== sk);
+      h = `<div class="fl-ps"><div class="fl-ps-h"><h3>${ico}${flItem(sel).label}</h3><span class="m">${flFmt(node ? node.v : tot)} items · ${flPct(node ? node.v : tot, all)} of all</span><div class="acts">${acts.join("")}</div></div>
+        ${secs.map(([k, t]) => { const g = flGroup(P, k); return g.length ? `<div class="fl-ps-g"><span class="lb">${t}</span><div class="its">${part(g)}</div></div>` : ""; }).join("")}</div>`;
     } else {
       // default: one row per agent, so the overview still says how each agent is doing
       const sOf = (k) => paths.filter((p) => p.a === k), sum = (P) => P.reduce((x, p) => x + p.v, 0);
       const rowsA = Object.keys(AG).map((k) => {
-        const P = sOf(k), t = sum(P), tr = sum(P.filter((p) => p.s === "tr")), done = P.filter((p) => p.s !== "tr");
+        const P = sOf(k), t = sum(P), tr = Math.round(sum(P.filter((p) => p.s === "tr")) + P.reduce((x, p) => x + p.v * flSgF(k, p.s), 0)), done = P.filter((p) => p.s !== "tr");
         const top = flGroup(done, "s").sort((x, y) => y.v - x.v)[0];
         return `<div class="fl-ar" data-flrow="a:${k}" role="button" tabindex="0" aria-label="${AG[k].name}: show in the diagram">
           <span class="nm">${agG(k)}<b>${AG[k].name}</b></span><span>${flSc().mode ? `<span class="ap-status ${flMode(k) === "auto" ? "green" : "grey"} mpill">${MODES[flMode(k)][0]}</span>` : mpill(k)}</span>
@@ -2405,8 +2614,6 @@ ap-counter[hidden] { display:none; }
       el.innerHTML = `<div class="fl-at"><div class="fl-ar hd"><span>Agent</span><span>Mode</span><span class="n">Items</span><span class="n">To review</span><span>Most common outcome</span><span></span></div>${rowsA}</div>`;
       return;
     }
-    const secs = [["c", "By channel"], ["h", "Handled by"], ["a", "By agent"], ["s", "By outcome"]].filter(([k]) => k !== sk && !(sel && k === "h" && sk !== "c"));
-    for (const [k, t] of secs) { const g = flGroup(P, k); if (!g.length) continue; const base = g.reduce((s, x) => s + x.v, 0); h += `<div><h4>${t}</h4>` + rows(g, base, k) + `</div>`; }
     el.innerHTML = h;
   }
   const flTip = Object.assign(document.createElement("div"), { className: "ap-tooltip ap-tooltip-custom-template fl-tip", role: "tooltip" }); document.body.appendChild(flTip);
@@ -2416,7 +2623,7 @@ ap-counter[hidden] { display:none; }
     flTip.style.top = (e.clientY + 14 + h > innerHeight - 8 ? e.clientY - 14 - h : e.clientY + 14) + "px"; };
   document.addEventListener("mousemove", (e) => {
     if (e.target.closest && e.target.closest(".fl-at")) return; // agent rows drive the highlight themselves
-    const svg = e.target.closest && e.target.closest("#fl-svg");
+    const svg = e.target.closest && e.target.closest("#fl-svg, .fl-card");
     let hv = null;
     if (svg && FLL) {
       const n = e.target.closest("[data-fl-node]"), l = e.target.closest("[data-fl-link]");
@@ -2424,11 +2631,14 @@ ap-counter[hidden] { display:none; }
       else if (l) { const lk = FLL.links.get(l.dataset.flLink); flTipShow(e, `<b>${lk.s.it.label} → ${lk.t.it.label}</b><br>${lk.s.k === "a" && flSgF(lk.s.it.id, lk.t.it.id) > 0 ? [Math.round(lk.v * (1 - flSgF(lk.s.it.id, lk.t.it.id))), flSgN([lk])].map((v, i) => v ? `${flFmt(v)} ${i ? "suggested" : "done"}` : "").filter(Boolean).join(" · ") : `${flFmt(lk.v)} items`} <span class="m">· ${flPct(lk.v, lk.s.v)} of ${lk.s.it.label}</span>`); hv = lk.src + "|" + lk.tgt; }
       else flTip.style.opacity = 0;
     } else flTip.style.opacity = 0;
-    if (hv !== FL.hover) { FL.hover = hv; flFocus(); }
+    clearTimeout(FL.hvT);
+    if (hv === FL.hover) return;
+    if (hv) { FL.hover = hv; flFocus(); }
+    else FL.hvT = setTimeout(() => { FL.hover = null; flFocus(); }, 140);
   });
   document.addEventListener("click", (e) => {
-    const t = e.target.closest && e.target.closest("[data-flnet],[data-fltype],[data-flclear],#fl-svg");
-    if (!t) return;
+    const t = e.target.closest && e.target.closest("[data-flnet],[data-fltype],[data-flclear],#fl-svg,.fl-card");
+    if (!t || (t.classList.contains("fl-card") && e.target.closest("button"))) return;
     if (t.dataset.flnet) { FL.net = t.dataset.flnet; FL.sel = null; flFull(true); return; }
     if (t.dataset.fltype) { FL.type = t.dataset.fltype; FL.sel = null; flFull(true); return; }
     if (t.dataset.flclear) FL.sel = null;
@@ -2448,9 +2658,24 @@ ap-counter[hidden] { display:none; }
     FL.sel = r.dataset.flrow; FL.hover = null; FL.rowHover = null; flFocus();
     document.getElementById("flow").scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  if (/^(localhost|127\.|\[::1\])/.test(location.hostname)) document.getElementById("fl-dbg").hidden = false;
+  document.getElementById("fl-dbg").addEventListener("click", () => {
+    const P = flPaths(), m = {}; P.forEach((p) => { m[flPk(p)] = .3 + Math.random() * 1.6; });
+    const pick = (a) => a[Math.floor(Math.random() * a.length)], have = new Set(P.map(flPk)), chs = flChs();
+    let add = null;
+    for (let i = 0; i < 40 && !add; i++) { const c = pick(chs), a = pick(Object.keys(AG)), st = pick(FL_ST.filter((x) => x.id !== "tr" && (c.type === "DMs" ? x.dm : x.cm !== false))).id, q = { c: c.id, h: "agents", a, s: st, v: Math.round(20 + Math.random() * 60) }; if (!have.has(flPk(q))) add = q; }
+    FL.dbg = { m, drop: flPk(pick(P.filter((p) => p.h === "agents"))), add: add ? [add] : [] };
+    if (S.page !== "overview") go("overview"); else flFull(false);
+  });
   document.addEventListener("click", (e) => {
     if (e.target.closest && e.target.closest("[data-flconnect]")) toast("Connect profiles opens here");
   });
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest("[data-flrevs]"); if (!b) return;
+    const st = b.dataset.flrevs, A = flAS();
+    for (const k in A) if (A[k][st]) { FL.rev[k] = { ...(FL.rev[k] || {}), [st]: A[k][st] }; if (!flPend(k)) FL.done.add(k); }
+    flSave();
+  }, true);
   document.addEventListener("click", (e) => {
     const b = e.target.closest && e.target.closest("[data-flrev]"); if (!b) return;
     const k = b.dataset.flrev; FL.done.add(k); FL.rev[k] = { ...(flAS()[k] || {}) }; flSave();
@@ -2470,8 +2695,9 @@ ap-counter[hidden] { display:none; }
   document.addEventListener("change", (e) => {
     const k = e.target.dataset && e.target.dataset.flp; if (!k) return;
     FL.p[k] = e.target.value; FL.sel = null; FL.hover = null; flCache = null; if (k === "stage") FL.syncStep = 0;
-    FL.done.clear(); FL.rev = {}; FL.extra = {}; flSave(); if (k === "stage") sessionStorage.removeItem("fl-synced");
-    const u = new URL(location.href), def = { stage: "week", profiles: "all", volume: "normal" }; u.searchParams.delete("flow");
+    if (k !== "layout") { FL.done.clear(); FL.rev = {}; FL.extra = {}; flSave(); if (k === "stage") sessionStorage.removeItem("fl-synced"); }
+    if (k === "layout") { const b = document.getElementById("flow"); if (b) delete b.dataset.ready; } // redraw with the intro
+    const u = new URL(location.href), def = { stage: "week", profiles: "all", volume: "normal", layout: "bands" }; u.searchParams.delete("flow");
     for (const x in def) { if (FL.p[x] === def[x]) u.searchParams.delete(x); else u.searchParams.set(x, FL.p[x]); } history.replaceState(null, "", u);
     render();
   });
